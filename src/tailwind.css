@@ -96,8 +96,9 @@
 	accent-color: var(--qi-brass-mark);
 }
 
+/* Automatic dark mode when no explicit light override is set */
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:not([data-theme="light"]) {
 		--qi-canvas: var(--qi-canvas-dark);
 		--qi-surface: var(--qi-surface-dark);
 		--qi-surface-raised: var(--qi-surface-raised-dark);
@@ -136,6 +137,50 @@
 	}
 }
 
+/* Explicit theme overrides from Settings */
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
+	--qi-canvas: var(--qi-canvas-dark);
+	--qi-surface: var(--qi-surface-dark);
+	--qi-surface-raised: var(--qi-surface-raised-dark);
+	--qi-recessed: var(--qi-recessed-dark);
+	--qi-border: var(--qi-border-dark);
+	--qi-border-strong: var(--qi-border-strong-dark);
+	--qi-ink: var(--qi-ink-dark);
+	--qi-ink-secondary: var(--qi-ink-secondary-dark);
+	--qi-ink-muted: var(--qi-ink-muted-dark);
+	--qi-brass-text: var(--qi-brass-text-dark);
+	--qi-brass-mark: var(--qi-brass-mark-dark);
+	--qi-sage-text: var(--qi-sage-text-dark);
+	--qi-sage-mark: var(--qi-sage-mark-dark);
+	--qi-btn-primary-bg: var(--qi-btn-primary-bg-dark);
+	--qi-btn-primary-hover: var(--qi-btn-primary-hover-dark);
+	--qi-btn-primary-ink: var(--qi-btn-primary-ink-dark);
+	--qi-danger-bg: var(--qi-danger-bg-dark);
+	--qi-danger-border: var(--qi-danger-border-dark);
+	--qi-danger-ink: var(--qi-danger-ink-dark);
+	--qi-status-bg: var(--qi-status-bg-dark);
+	--qi-status-border: var(--qi-status-border-dark);
+	--qi-status-ink: var(--qi-status-ink-dark);
+
+	--qi-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.28),
+		0 6px 14px -6px rgba(0, 0, 0, 0.34),
+		inset 0 1px 0 rgba(237, 231, 220, 0.07);
+	--qi-shadow-recessed: inset 0 1.5px 3px rgba(0, 0, 0, 0.38),
+		0 1px 0 rgba(237, 231, 220, 0.05);
+	--qi-shadow-dial: 0 14px 30px -14px rgba(0, 0, 0, 0.55),
+		0 2px 6px rgba(0, 0, 0, 0.28),
+		inset 0 1px 0 rgba(237, 231, 220, 0.09);
+	--qi-shadow-sheet: 0 22px 44px -14px rgba(0, 0, 0, 0.62),
+		0 2px 8px rgba(0, 0, 0, 0.3);
+	--qi-backdrop: rgba(12, 14, 12, 0.72);
+	--qi-atmosphere: rgba(69, 76, 96, 0.18);
+}
+
 /* Period-aware subtle atmospheric light progression (DESIGN.md §5) */
 body[data-period="fajr"] {
 	--qi-atmosphere: rgba(69, 76, 96, 0.14);
@@ -157,12 +202,18 @@ body[data-period="isha"] {
 }
 
 @media (prefers-color-scheme: dark) {
-	body[data-period="dhuhr"] {
+	:root:not([data-theme="light"]) body[data-period="dhuhr"] {
 		--qi-atmosphere: rgba(165, 165, 139, 0.1);
 	}
-	body[data-period="sunrise"] {
+	:root:not([data-theme="light"]) body[data-period="sunrise"] {
 		--qi-atmosphere: rgba(198, 139, 85, 0.12);
 	}
+}
+:root[data-theme="dark"] body[data-period="dhuhr"] {
+	--qi-atmosphere: rgba(165, 165, 139, 0.1);
+}
+:root[data-theme="dark"] body[data-period="sunrise"] {
+	--qi-atmosphere: rgba(198, 139, 85, 0.12);
 }
 
 @layer base {
@@ -196,7 +247,12 @@ body[data-period="isha"] {
 }
 
 @layer components {
-	/* Tactile raised pill (location switcher) */
+	.qi-arabic {
+		font-family: "Noto Naskh Arabic", "Geeza Pro", Georgia, serif;
+		font-weight: 400;
+	}
+
+	/* Tactile raised pill (location switcher, today button) */
 	.qi-pill {
 		background-color: var(--qi-surface);
 		border: 1px solid var(--qi-border);
@@ -213,6 +269,35 @@ body[data-period="isha"] {
 		transform: translateY(0.5px);
 	}
 
+	/* Recessed segmented control (Time/Qibla, Theme, 12h/24h, Madhab) */
+	.qi-segmented {
+		display: inline-flex;
+		align-items: center;
+		padding: 3px;
+		border-radius: 9999px;
+		background-color: var(--qi-recessed);
+		border: 1px solid var(--qi-border);
+		box-shadow: var(--qi-shadow-recessed);
+	}
+	.qi-segmented-btn {
+		min-height: 32px;
+		padding: 0 14px;
+		border-radius: 9999px;
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--qi-ink-secondary);
+		transition: background-color 160ms ease, color 160ms ease,
+			box-shadow 160ms ease;
+	}
+	.qi-segmented-btn:hover {
+		color: var(--qi-ink);
+	}
+	.qi-segmented-btn[aria-pressed="true"] {
+		background-color: var(--qi-surface-raised);
+		color: var(--qi-ink);
+		box-shadow: var(--qi-shadow-raised);
+	}
+
 	/* Tactile icon button */
 	.qi-icon-btn {
 		display: inline-flex;
@@ -225,6 +310,21 @@ body[data-period="isha"] {
 		transition: background-color 160ms ease, color 160ms ease;
 	}
 	.qi-icon-btn:hover {
+		background-color: var(--qi-recessed);
+		color: var(--qi-ink);
+	}
+
+	.qi-step-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 34px;
+		min-height: 34px;
+		border-radius: 9999px;
+		color: var(--qi-ink-secondary);
+		transition: background-color 150ms ease, color 150ms ease;
+	}
+	.qi-step-btn:hover {
 		background-color: var(--qi-recessed);
 		color: var(--qi-ink);
 	}
@@ -250,11 +350,18 @@ body[data-period="isha"] {
 	.qi-ledger-row:last-child {
 		border-bottom-color: transparent;
 	}
+	.qi-ledger-row:hover {
+		background-color: color-mix(in srgb, var(--qi-surface) 55%, transparent);
+		border-radius: 12px;
+	}
 	.qi-ledger-row--next {
 		background-color: var(--qi-surface);
 		border-bottom-color: transparent;
 		border-radius: 14px;
 		box-shadow: var(--qi-shadow-raised);
+	}
+	.qi-ledger-row--next:hover {
+		background-color: var(--qi-surface-raised);
 	}
 	.qi-ledger-row--current {
 		background-color: color-mix(in srgb, var(--qi-surface) 45%, transparent);
@@ -277,6 +384,15 @@ body[data-period="isha"] {
 	.qi-field:focus {
 		border-color: var(--qi-brass-mark);
 		background-color: var(--qi-surface-raised);
+	}
+
+	/* City search results list */
+	.qi-search-results {
+		background-color: var(--qi-surface-raised);
+		border: 1px solid var(--qi-border-strong);
+		border-radius: 12px;
+		box-shadow: var(--qi-shadow-raised);
+		overflow: hidden;
 	}
 
 	/* Primary & secondary tactile buttons */
@@ -367,15 +483,22 @@ select option {
 	color: var(--qi-ink);
 }
 
+.qi-compass-rotor {
+	transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	transform-origin: 140px 140px;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;
 	}
 	.qi-pill,
+	.qi-segmented-btn,
 	.qi-btn-primary,
 	.qi-btn-secondary,
 	.qi-ledger-row,
-	.qi-dial-needle {
+	.qi-dial-needle,
+	.qi-compass-rotor {
 		transition: none !important;
 	}
 }
