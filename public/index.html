@@ -3,12 +3,25 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="color-scheme" content="light dark" />
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: light)"
+			content="#E9E0D2"
+		/>
+		<meta
+			name="theme-color"
+			media="(prefers-color-scheme: dark)"
+			content="#1B1E1A"
+		/>
 		<link rel="manifest" href="./manifest.json" />
 		<meta name="mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<meta name="apple-mobile-web-app-title" content="Praytime" />
-		<meta name="description" content="Simple Prayer times app for the World" />
-		<meta name="theme-color" content="#020617" />
+		<meta
+			name="description"
+			content="A quiet personal instrument for observing daily Islamic prayer times anywhere in the world"
+		/>
 		<link
 			rel="apple-touch-icon"
 			sizes="144x144"
@@ -26,203 +39,421 @@
 		/>
 		<link rel="icon" type="image/png" href="./favicon.png" sizes="32x32" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="Islamic Prayer times" />
-		<script src="./js/vue.global.min.js"></script>
 		<script src="./js/adhan.umd.min.js"></script>
 		<script src="./js/dayjs.min.js"></script>
 		<script src="./js/duration.js"></script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&display=swap"
+			href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
 			rel="stylesheet"
 		/>
 		<link rel="stylesheet" href="./style.css" />
-		<title>Praytime - Prayer Times</title>
+		<title>Praytime — Prayer Times</title>
 	</head>
-	<body class="bg-gradient-to-b from-blue-950 to-gray-900 min-h-screen">
-		<main id="app" class="font-montserrat font-normal">
-			<header>
-				<div class="p-5 pb-0">
-					<div class="max-w-md mx-auto flex items-center justify-between">
-						<h1
-							class="text-slate-200/90 grow text-base font-medium flex items-center gap-2"
+	<body class="min-h-screen font-sans" data-period="dhuhr">
+		<main id="app" class="max-w-md mx-auto px-5 pb-10">
+			<!-- Header: Quiet identity, location pill, and settings control -->
+			<header class="pt-5 pb-4">
+				<div class="flex items-center justify-between gap-2">
+					<h1
+						class="font-serif text-lg font-medium tracking-tight flex items-center gap-2"
+						style="color: var(--qi-ink)"
+					>
+						<svg
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							class="w-5 h-5 shrink-0"
+							style="color: var(--qi-brass-mark)"
+							aria-hidden="true"
 						>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								xml:space="preserve"
-								fill-rule="evenodd"
+							<circle cx="12" cy="12" r="9" />
+							<path d="M12 6v6l3.5 2" />
+							<path d="M12 3v1.2M12 19.8V21M3 12h1.2M19.8 12H21" />
+						</svg>
+						<span>Praytime</span>
+					</h1>
+
+					<button
+						type="button"
+						id="openSettingsBtn"
+						aria-label="Open settings"
+						class="qi-icon-btn -mr-2"
+					>
+						<svg
+							class="w-5 h-5"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+							aria-hidden="true"
+						>
+							<path
 								stroke-linecap="round"
 								stroke-linejoin="round"
-								clip-rule="evenodd"
-								viewBox="0 0 24 24"
-								class="w-5 h-5"
-							>
-								<path
-									fill="none"
-									stroke="#fba258"
-									stroke-width="1.5"
-									d="M15.01 5.002C13.742 3.187 11.385 2 9.004 2 5.162 2 2.001 5.161 2 9.003c0 3.7 2.87 6.746 6.504 7.003"
-								/>
-								<path
-									fill="none"
-									stroke="#38a169"
-									stroke-width="1.5"
-									d="M12.615 15.549c-1.361-1.656-1.594-3.32.354-5.339 2.046-1.825 3.224-2.688 3.538-3.208.314.52 1.511 1.383 3.557 3.208 1.854 1.654 1.738 3.682.377 5.339m-7.826 0h-.523m.523 0h7.826m0 0h.46m-9.88 0h1.071m0 0v5.544c.04.668 0 .98 1.211.892h3.185m4.413-6.436H22m-1.1 0v5.646c.117.907-.605.748-1.067.79h-3.346m0 0 .035-2.134"
-								/>
-								<path
-									fill="none"
-									stroke="#fba258"
-									stroke-width="1.5"
-									d="M9.005 7.002v2.501l-1.501 1"
-								/>
-							</svg>
-							<span class="grow">PrayTime</span>
-						</h1>
-						<button onclick="openSettings()" class="text-slate-200/90">
-							<svg
-								class="w-5 h-5"
-								xmlns="http://www.w3.org/2000/svg"
-								viewBox="0 0 24 24"
-							>
-								<path
-									fill="currentColor"
-									d="M12 20q-.825 0-1.412-.587T10 18t.588-1.412T12 16t1.413.588T14 18t-.587 1.413T12 20m0-6q-.825 0-1.412-.587T10 12t.588-1.412T12 10t1.413.588T14 12t-.587 1.413T12 14m0-6q-.825 0-1.412-.587T10 6t.588-1.412T12 4t1.413.588T14 6t-.587 1.413T12 8"
-								/>
-							</svg>
-						</button>
-					</div>
+								d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"
+							/>
+						</svg>
+					</button>
 				</div>
-				<div class="max-w-md mx-auto text-center py-5 px-5 sm:px-0">
-					<span class="" id="errorMessage"></span>
-					<span class="text-sm text-white/80 block" id="currentDate"></span>
-					<span
-						class="text-xs text-white/60 block"
-						id="currentLocationLabel"
-					></span>
+
+				<div class="mt-3 flex items-center justify-between gap-3">
+					<button
+						type="button"
+						id="locationSwitchBtn"
+						class="qi-pill inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full text-xs font-medium max-w-[60%]"
+					>
+						<svg
+							class="w-3.5 h-3.5 shrink-0"
+							style="color: var(--qi-brass-mark)"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="1.6"
+							stroke="currentColor"
+							aria-hidden="true"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+							/>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+							/>
+						</svg>
+						<span id="currentLocationLabel" class="truncate"
+							>Set your location</span
+						>
+					</button>
+
+					<p
+						class="text-xs font-medium text-right shrink-0"
+						style="color: var(--qi-ink-secondary)"
+						id="currentDate"
+					></p>
 				</div>
 			</header>
-			<div class="px-4 lg:px-0 space-y-4">
-				<section
-					class="max-w-md mx-auto p-5 grid grid-cols-5 gap-4 bg-gradient-to-tl from-blue-900 to-blue-600 rounded-md"
-				>
-					<div class="col-span-2 flex flex-col items-center">
-						<span class="shrink-0">
-							<svg
-								class="w-5 h-5 stroke-blue-200"
-								aria-hidden="true"
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 18 20"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M8.509 5.75c0-1.493.394-2.96 1.144-4.25h-.081a8.5 8.5 0 1 0 7.356 12.746A8.5 8.5 0 0 1 8.509 5.75Z"
-								/>
-							</svg>
-						</span>
-						<span class="grow text-xs text-white/80 pt-3">Hijri Date</span>
-						<span class="shrink-0 text-xs text-white/80" id="hijriDate"></span>
-					</div>
-					<div class="flex flex-col items-center">
-						<span class="shrink-0">
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								class="w-6 h-6 fill-yellow-400"
-								viewBox="0 0 24 24"
-							>
-								<path
-									d="M23 16a1 1 0 0 1-1 1H2a1 1 0 0 1 0-2h20a1 1 0 0 1 1 1Zm-5 5a1 1 0 0 0 0-2H6a1 1 0 0 0 0 2ZM7 12a1 1 0 0 0 2 0 3 3 0 0 1 6 0 1 1 0 0 0 2 0 5 5 0 0 0-10 0Zm4-7a1 1 0 0 0 2 0V4a1 1 0 0 0-2 0Zm7 7a1 1 0 0 0 1 1h1a1 1 0 0 0 0-2h-1a1 1 0 0 0-1 1ZM4 11a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm1.636-5.364a1 1 0 0 0 0 1.414l.707.707a1 1 0 0 0 1.414-1.414l-.707-.707a1 1 0 0 0-1.414 0Zm11.314 0-.707.707a1 1 0 1 0 1.414 1.414l.707-.707a1 1 0 1 0-1.414-1.414Z"
-								/>
-							</svg>
-						</span>
-						<span class="grow text-xs text-white/80 pt-3">Sunrise</span>
-						<span
-							class="shrink-0 text-xs text-white/80"
-							id="sunriseTime"
-						></span>
-					</div>
-					<div class="col-span-2 flex flex-col items-center">
-						<span class="shrink-0">
-							<svg
-								class="w-5 h-5 stroke-orange-400"
-								aria-hidden="true"
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 20 20"
-							>
-								<path
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M10 6v4l3.276 3.276M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
-								/>
-							</svg>
-						</span>
-						<span
-							class="grow text-xs text-white/80 pt-3 capitalize"
-							id="nextPrayerName"
-						></span>
-						<span
-							class="shrink-0 text-xs text-white/80"
-							id="nextPrayerTimeTill"
-						></span>
-					</div>
-				</section>
-				<section class="max-w-md mx-auto p-5 rounded-md">
-					<div id="prayerTimes" class="space-y-6"></div>
-				</section>
-				<section class="max-w-md mx-auto p-5 border border-white/5 rounded-md">
-					<div id="sunnahTimes" class="space-y-5"></div>
-				</section>
-			</div>
-			<footer class="px-5 pt-3 pb-5 text-center">
-				<span class="text-xs font-normal text-slate-700">by @naxeem</span>
-			</footer>
-			<!-- Settings Modal -->
+
+			<!-- Inline error banner -->
 			<div
-				id="settingsModal"
-				class="hidden fixed top-0 left-0 w-full h-full overflow-y-auto bg-black/10 z-50 p-4 md:pt-20"
+				id="mainError"
+				role="alert"
+				class="hidden qi-banner-error rounded-xl px-4 py-3 mb-5 text-sm"
+			></div>
+
+			<!-- First-run / Empty location state -->
+			<section
+				id="emptyState"
+				class="hidden py-10 text-center space-y-6"
 			>
 				<div
-					class="space-y-5 bg-gradient-to-tr mx-auto from-blue-950 to-blue-700 rounded-xl p-5 w-full max-w-xl text-white/80"
+					class="qi-dial-bezel mx-auto w-28 h-28 rounded-full p-2.5 flex items-center justify-center"
+					aria-hidden="true"
 				>
-					<div class="flex justify-between items-center pb-3">
-						<h2 class="text-lg font-medium">Settings</h2>
-						<button onclick="closeSettings()" class="text-white/60">
+					<div
+						class="qi-dial-face w-full h-full rounded-full flex items-center justify-center"
+					>
+						<svg
+							class="w-7 h-7"
+							style="color: var(--qi-brass-mark)"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+							/>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z"
+							/>
+						</svg>
+					</div>
+				</div>
+
+				<div class="space-y-2 max-w-xs mx-auto">
+					<h2
+						class="font-serif text-2xl font-medium tracking-tight"
+						style="color: var(--qi-ink)"
+					>
+						Set your location
+					</h2>
+					<p
+						class="text-sm leading-relaxed"
+						style="color: var(--qi-ink-secondary)"
+					>
+						Allow location access or enter your coordinates to calibrate today's prayer schedule.
+					</p>
+				</div>
+
+				<div class="flex flex-col sm:flex-row gap-2.5 max-w-xs mx-auto pt-1">
+					<button
+						type="button"
+						id="emptyLocateBtn"
+						class="qi-btn-primary flex-1 text-sm px-4 py-2.5"
+					>
+						Use Current Location
+					</button>
+					<button
+						type="button"
+						id="emptyManualBtn"
+						class="qi-btn-secondary flex-1 text-sm px-4 py-2.5"
+					>
+						Enter Manually
+					</button>
+				</div>
+			</section>
+
+			<!-- Active Prayer Times View -->
+			<div id="prayerContent" class="hidden space-y-6">
+				<!-- Signature Component: The Prayer-Time Instrument (24-hour astronomical dial) -->
+				<section class="pt-2 pb-1 flex flex-col items-center">
+					<div
+						class="qi-dial-bezel relative w-[272px] h-[272px] sm:w-[292px] sm:h-[292px] rounded-full p-3 flex items-center justify-center"
+					>
+						<div
+							class="qi-dial-face relative w-full h-full rounded-full p-4 flex items-center justify-center"
+						>
+							<!-- Precision 24h solar/prayer dial SVG (12:00 noon at top) -->
 							<svg
-								class="w-5 h-5 stroke-current"
+								id="prayerDialSvg"
+								viewBox="0 0 280 280"
+								class="absolute inset-0 w-full h-full"
+								aria-hidden="true"
+							>
+								<g id="dialTicks"></g>
+								<path
+									id="dialDaylightArc"
+									fill="none"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									style="stroke: var(--qi-sage-mark); opacity: 0.65"
+								></path>
+								<g id="dialPrayerMarks"></g>
+								<g id="dialNowMarker" class="qi-dial-needle"></g>
+							</svg>
+
+							<!-- Crisp Layer D Digital Readout -->
+							<div class="relative z-10 text-center px-6 space-y-0.5">
+								<p
+									id="nextPrayerName"
+									class="font-serif text-xl sm:text-2xl font-medium tracking-tight"
+									style="color: var(--qi-ink)"
+								>
+									Next prayer
+								</p>
+								<p
+									id="nextPrayerExactTime"
+									class="text-2xl sm:text-[28px] font-semibold tracking-tight tabular-nums leading-tight"
+									style="color: var(--qi-ink)"
+								>
+									--:--
+								</p>
+								<p
+									id="nextPrayerTimeTill"
+									class="text-xs font-medium tabular-nums pt-1"
+									style="color: var(--qi-brass-text)"
+								>
+									--
+								</p>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- Astronomical Metadata Strip (Hijri Date & Sunrise) -->
+				<section
+					class="grid grid-cols-[1fr_auto] items-center gap-4 py-3 border-y"
+					style="border-color: var(--qi-border)"
+				>
+					<div class="flex items-center gap-2.5 min-w-0">
+						<svg
+							class="w-4 h-4 shrink-0"
+							style="color: var(--qi-ink-muted)"
+							aria-hidden="true"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"
+							/>
+						</svg>
+						<div class="min-w-0">
+							<span
+								class="block text-[11px] font-medium"
+								style="color: var(--qi-ink-muted)"
+								>Hijri Date</span
+							>
+							<span
+								class="block text-xs font-medium"
+								style="color: var(--qi-ink)"
+								id="hijriDate"
+							></span>
+						</div>
+					</div>
+
+					<div
+						class="flex items-center gap-2.5 pl-4 border-l shrink-0"
+						style="border-color: var(--qi-border)"
+					>
+						<svg
+							class="w-4 h-4 shrink-0"
+							style="color: var(--qi-brass-mark)"
+							aria-hidden="true"
+							xmlns="http://www.w3.org/2000/svg"
+							fill="none"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							stroke="currentColor"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M12 4.5v2.25M6.343 7.343l1.591 1.591M17.657 7.343l-1.591 1.591M4.5 14.25h15M7.5 14.25a4.5 4.5 0 0 1 9 0M6.75 18h10.5"
+							/>
+						</svg>
+						<div>
+							<span
+								class="block text-[11px] font-medium"
+								style="color: var(--qi-ink-muted)"
+								>Sunrise</span
+							>
+							<span
+								class="block text-xs font-medium tabular-nums"
+								style="color: var(--qi-ink)"
+								id="sunriseTime"
+							></span>
+						</div>
+					</div>
+				</section>
+
+				<!-- Daily Prayer Schedule (Quiet Horological Ledger) -->
+				<section>
+					<h2 class="sr-only">Daily Prayer Times</h2>
+					<ul id="prayerTimes" class="space-y-1"></ul>
+				</section>
+
+				<!-- Sunnah Night Times -->
+				<section
+					class="pt-4 border-t"
+					style="border-color: var(--qi-border)"
+				>
+					<h2
+						class="text-xs font-medium tracking-wide mb-2.5"
+						style="color: var(--qi-ink-muted)"
+					>
+						Night Times
+					</h2>
+					<ul id="sunnahTimes" class="space-y-2.5"></ul>
+				</section>
+
+				<!-- Active Calculation Method Summary -->
+				<div class="pt-1 text-center">
+					<button
+						type="button"
+						id="methodSummaryBtn"
+						class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full text-xs transition-colors hover:underline"
+						style="color: var(--qi-ink-muted)"
+					>
+						<span id="activeMethodLabel">Muslim World League</span>
+					</button>
+				</div>
+			</div>
+
+			<footer class="pt-4 pb-2 text-center">
+				<span class="text-xs" style="color: var(--qi-ink-muted)"
+					>by @naxeem</span
+				>
+			</footer>
+
+			<!-- Accessible Native Settings Sheet (<dialog>) -->
+			<dialog
+				id="settingsModal"
+				closedby="any"
+				aria-labelledby="settingsTitle"
+				class="w-[calc(100%-2rem)] max-w-lg max-h-[88vh] m-auto p-0 bg-transparent rounded-[20px] overflow-visible"
+			>
+				<div
+					class="qi-sheet max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-6"
+				>
+					<div
+						class="flex justify-between items-center pb-3 border-b"
+						style="border-color: var(--qi-border)"
+					>
+						<h1
+							id="settingsTitle"
+							class="font-serif text-xl font-medium tracking-tight"
+							style="color: var(--qi-ink)"
+						>
+							Settings
+						</h1>
+						<button
+							type="button"
+							id="closeSettingsBtn"
+							aria-label="Close settings"
+							class="qi-icon-btn -mr-2"
+						>
+							<svg
+								class="w-5 h-5"
 								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
 								viewBox="0 0 24 24"
+								stroke-width="1.6"
+								stroke="currentColor"
+								aria-hidden="true"
 							>
 								<path
-									fill="none"
-									stroke="currentColor"
-									stroke-dasharray="12"
-									stroke-dashoffset="12"
 									stroke-linecap="round"
 									stroke-linejoin="round"
-									stroke-width="2"
-									d="m12 12 7 7m-7-7L5 5m7 7-7 7m7-7 7-7"
-								>
-									<animate
-										fill="freeze"
-										attributeName="stroke-dashoffset"
-										dur="0.3s"
-										values="12;0"
-									/>
-								</path>
+									d="M6 18 18 6M6 6l12 12"
+								/>
 							</svg>
-							<span class="sr-only">Close Modal</span>
 						</button>
 					</div>
-					<div>
-						<label class="block text-sm mb-1" for="calculationMethod"
-							>Calculation Method</label
+
+					<!-- Live status feedback inside settings -->
+					<div
+						id="settingsStatus"
+						role="status"
+						aria-live="polite"
+						class="hidden qi-banner-status rounded-xl px-4 py-2.5 text-sm"
+					></div>
+					<div
+						id="settingsError"
+						role="alert"
+						class="hidden qi-banner-error rounded-xl px-4 py-2.5 text-sm"
+					></div>
+
+					<!-- Calculation Method -->
+					<div class="space-y-1.5">
+						<label
+							class="block text-sm font-medium"
+							style="color: var(--qi-ink)"
+							for="calculationMethod"
 						>
+							Calculation Method
+						</label>
 						<select
-							class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
+							class="qi-field py-3 px-3.5 text-sm"
 							id="calculationMethod"
 						>
 							<option value="MuslimWorldLeague">
@@ -241,7 +472,7 @@
 							<option value="MoonsightingCommittee">
 								Moonsighting Committee
 							</option>
-							<option value="North America">
+							<option value="NorthAmerica">
 								Islamic Society of North America (ISNA)
 							</option>
 							<option value="Kuwait">Kuwait</option>
@@ -250,147 +481,517 @@
 							<option value="Turkey">Turkey</option>
 						</select>
 					</div>
-					<div>
-						<label class="block text-sm mb-1" for="locationName"
-							>Location Name</label
-						>
-						<input
-							class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
-							type="text"
-							id="locationName"
-							placeholder="e.g., Home, Fuvahmulah"
-						/>
-					</div>
-					<div>
-						<label class="block text-sm mb-1" for="latitude">Latitude</label>
-						<input
-							class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
-							type="number"
-							step="any"
-							id="latitude"
-							placeholder="Enter latitude"
-						/>
-					</div>
-					<div>
-						<label class="block text-sm mb-1" for="longitude">Longitude</label>
-						<input
-							class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
-							type="number"
-							step="any"
-							id="longitude"
-							placeholder="Enter longitude"
-						/>
-					</div>
-					<div class="flex space-x-2">
-						<button
-							onclick="getCurrentLocation()"
-							class="appearance-none rounded-xl bg-blue-950 text-sm py-3 px-5"
-						>
-							Get Current Location
-						</button>
-						<button
-							onclick="saveLocation()"
-							class="appearance-none rounded-xl bg-blue-700 text-sm py-3 px-5"
-						>
-							Save Location
-						</button>
-					</div>
 
-					<div id="savedLocations" class="mt-10 p-4">
-						<h3 class="text-lg font-medium mb-2">Saved Locations</h3>
-						<!-- Saved locations will be dynamically added here -->
-						<div id="savedLocationsList">
-							<span class="text-sm text-white/80">No locations saved yet!</span>
+					<!-- Add / Update Location -->
+					<form
+						id="locationForm"
+						novalidate
+						class="space-y-3.5 pt-4 border-t"
+						style="border-color: var(--qi-border)"
+					>
+						<h2
+							class="font-serif text-lg font-medium"
+							style="color: var(--qi-ink)"
+						>
+							Location
+						</h2>
+						<div class="space-y-1.5">
+							<label
+								class="block text-xs font-medium"
+								style="color: var(--qi-ink-secondary)"
+								for="locationName"
+							>
+								Location Name
+							</label>
+							<input
+								class="qi-field p-3 text-sm"
+								type="text"
+								id="locationName"
+								autocomplete="off"
+								required
+								placeholder="e.g., Home, Fuvahmulah"
+							/>
 						</div>
-					</div>
-
-					<div>
-						<h3 class="text-lg font-medium mb-2">
-							Prayer Time Adjustments (minutes)
-						</h3>
-						<div class="grid grid-cols-2 gap-4">
-							<div>
-								<label class="block text-sm mb-1" for="fajrAdjustment"
-									>Fajr</label
+						<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+							<div class="space-y-1.5">
+								<label
+									class="block text-xs font-medium"
+									style="color: var(--qi-ink-secondary)"
+									for="latitude"
 								>
+									Latitude
+								</label>
 								<input
-									class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
+									class="qi-field p-3 text-sm tabular-nums"
 									type="number"
-									id="fajrAdjustment"
-									placeholder="0"
+									step="any"
+									min="-90"
+									max="90"
+									inputmode="decimal"
+									id="latitude"
+									required
+									placeholder="-90 to 90"
 								/>
 							</div>
-							<div>
-								<label class="block text-sm mb-1" for="dhuhrAdjustment"
-									>Dhuhr</label
+							<div class="space-y-1.5">
+								<label
+									class="block text-xs font-medium"
+									style="color: var(--qi-ink-secondary)"
+									for="longitude"
 								>
+									Longitude
+								</label>
 								<input
-									class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
+									class="qi-field p-3 text-sm tabular-nums"
 									type="number"
-									id="dhuhrAdjustment"
-									placeholder="0"
+									step="any"
+									min="-180"
+									max="180"
+									inputmode="decimal"
+									id="longitude"
+									required
+									placeholder="-180 to 180"
 								/>
-							</div>
-							<div>
-								<label class="block text-sm mb-1" for="asrAdjustment"
-									>Asr</label
-								>
-								<input
-									class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
-									type="number"
-									id="asrAdjustment"
-									placeholder="0"
-								/>
-							</div>
-							<div>
-								<label class="block text-sm mb-1" for="maghribAdjustment"
-									>Maghrib</label
-								>
-								<input
-									class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
-									type="number"
-									id="maghribAdjustment"
-									placeholder="0"
-								/>
-							</div>
-							<div>
-								<label class="block text-sm mb-1" for="ishaAdjustment"
-									>Isha</label
-								>
-								<input
-									class="w-full appearance-none focus:outline focus:outline-2 focus:outline-orange-500 rounded-xl border-none outline-none bg-white/20 p-3 placeholder:text-white/50 text-sm text-current"
-									type="number"
-									id="ishaAdjustment"
-									placeholder="0"
-								/>
-							</div>
-							<div class="col-span-2 flex items-end space-x-2">
-								<button
-									onclick="saveAdjustments()"
-									class="appearance-none rounded-xl bg-blue-700 text-sm py-3 px-5"
-								>
-									Save Adjustments
-								</button>
-								<button
-									onclick="resetAdjustments()"
-									class="appearance-none rounded-xl bg-blue-950 text-sm py-3 px-5"
-								>
-									Reset
-								</button>
 							</div>
 						</div>
+						<div class="flex flex-wrap gap-2.5 pt-1">
+							<button
+								type="button"
+								id="getCurrentLocationBtn"
+								class="qi-btn-secondary text-sm py-2.5 px-4"
+							>
+								Get Current Location
+							</button>
+							<button
+								type="submit"
+								class="qi-btn-primary text-sm py-2.5 px-5"
+							>
+								Save Location
+							</button>
+						</div>
+					</form>
+
+					<!-- Saved Locations -->
+					<div
+						id="savedLocationsSection"
+						class="space-y-2.5 pt-4 border-t"
+						style="border-color: var(--qi-border)"
+					>
+						<h2
+							class="font-serif text-lg font-medium"
+							style="color: var(--qi-ink)"
+						>
+							Saved Locations
+						</h2>
+						<ul
+							id="savedLocationsList"
+							class="divide-y"
+							style="border-color: var(--qi-border)"
+						></ul>
 					</div>
+
+					<!-- Prayer Time Adjustments -->
+					<form
+						id="adjustmentsForm"
+						novalidate
+						class="space-y-3.5 pt-4 border-t"
+						style="border-color: var(--qi-border)"
+					>
+						<div class="space-y-1">
+							<h2
+								class="font-serif text-lg font-medium"
+								style="color: var(--qi-ink)"
+							>
+								Prayer Time Adjustments
+							</h2>
+							<p
+								id="adjustmentsHint"
+								class="text-xs leading-relaxed"
+								style="color: var(--qi-ink-secondary)"
+							>
+								Offset in minutes (-60 to +60). Positive numbers delay; negative numbers advance.
+							</p>
+						</div>
+						<div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+							<div class="space-y-1">
+								<label
+									class="block text-xs font-medium"
+									style="color: var(--qi-ink-secondary)"
+									for="fajrAdjustment"
+								>
+									Fajr
+								</label>
+								<div class="relative">
+									<input
+										class="qi-field py-2.5 pl-3 pr-10 text-sm tabular-nums"
+										type="number"
+										min="-60"
+										max="60"
+										inputmode="numeric"
+										id="fajrAdjustment"
+										aria-describedby="adjustmentsHint"
+										placeholder="0"
+									/>
+									<span
+										class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs"
+										style="color: var(--qi-ink-muted)"
+										aria-hidden="true"
+									>
+										min
+									</span>
+								</div>
+							</div>
+							<div class="space-y-1">
+								<label
+									class="block text-xs font-medium"
+									style="color: var(--qi-ink-secondary)"
+									for="dhuhrAdjustment"
+								>
+									Dhuhr
+								</label>
+								<div class="relative">
+									<input
+										class="qi-field py-2.5 pl-3 pr-10 text-sm tabular-nums"
+										type="number"
+										min="-60"
+										max="60"
+										inputmode="numeric"
+										id="dhuhrAdjustment"
+										aria-describedby="adjustmentsHint"
+										placeholder="0"
+									/>
+									<span
+										class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs"
+										style="color: var(--qi-ink-muted)"
+										aria-hidden="true"
+									>
+										min
+									</span>
+								</div>
+							</div>
+							<div class="space-y-1">
+								<label
+									class="block text-xs font-medium"
+									style="color: var(--qi-ink-secondary)"
+									for="asrAdjustment"
+								>
+									Asr
+								</label>
+								<div class="relative">
+									<input
+										class="qi-field py-2.5 pl-3 pr-10 text-sm tabular-nums"
+										type="number"
+										min="-60"
+										max="60"
+										inputmode="numeric"
+										id="asrAdjustment"
+										aria-describedby="adjustmentsHint"
+										placeholder="0"
+									/>
+									<span
+										class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs"
+										style="color: var(--qi-ink-muted)"
+										aria-hidden="true"
+									>
+										min
+									</span>
+								</div>
+							</div>
+							<div class="space-y-1">
+								<label
+									class="block text-xs font-medium"
+									style="color: var(--qi-ink-secondary)"
+									for="maghribAdjustment"
+								>
+									Maghrib
+								</label>
+								<div class="relative">
+									<input
+										class="qi-field py-2.5 pl-3 pr-10 text-sm tabular-nums"
+										type="number"
+										min="-60"
+										max="60"
+										inputmode="numeric"
+										id="maghribAdjustment"
+										aria-describedby="adjustmentsHint"
+										placeholder="0"
+									/>
+									<span
+										class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs"
+										style="color: var(--qi-ink-muted)"
+										aria-hidden="true"
+									>
+										min
+									</span>
+								</div>
+							</div>
+							<div class="space-y-1">
+								<label
+									class="block text-xs font-medium"
+									style="color: var(--qi-ink-secondary)"
+									for="ishaAdjustment"
+								>
+									Isha
+								</label>
+								<div class="relative">
+									<input
+										class="qi-field py-2.5 pl-3 pr-10 text-sm tabular-nums"
+										type="number"
+										min="-60"
+										max="60"
+										inputmode="numeric"
+										id="ishaAdjustment"
+										aria-describedby="adjustmentsHint"
+										placeholder="0"
+									/>
+									<span
+										class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs"
+										style="color: var(--qi-ink-muted)"
+										aria-hidden="true"
+									>
+										min
+									</span>
+								</div>
+							</div>
+						</div>
+						<div class="flex flex-wrap gap-2.5 pt-1">
+							<button
+								type="submit"
+								class="qi-btn-primary text-sm py-2.5 px-5"
+							>
+								Save Adjustments
+							</button>
+							<button
+								type="button"
+								id="resetAdjustmentsBtn"
+								class="qi-btn-secondary text-sm py-2.5 px-4"
+							>
+								Reset to 0
+							</button>
+						</div>
+					</form>
 				</div>
-			</div>
+			</dialog>
 		</main>
 
 		<script>
 			dayjs.extend(dayjs_plugin_duration);
 
-			document.getElementById("currentDate").innerHTML =
-				dayjs().format("ddd, DD MMM YYYY");
+			const METHOD_LABELS = {
+				MuslimWorldLeague: "Muslim World League",
+				Egyptian: "Egyptian Authority",
+				Karachi: "Karachi",
+				UmmAlQura: "Umm al-Qura (Makkah)",
+				Dubai: "Dubai",
+				MoonsightingCommittee: "Moonsighting Committee",
+				NorthAmerica: "ISNA (North America)",
+				Kuwait: "Kuwait",
+				Qatar: "Qatar",
+				Singapore: "Singapore",
+				Turkey: "Turkey",
+			};
 
-			function getHijriDate() {
+			const DEFAULT_ADJUSTMENTS = {
+				fajr: 0,
+				dhuhr: 0,
+				asr: 0,
+				maghrib: 0,
+				isha: 0,
+			};
+
+			// Coherent 1.5px-stroke etched icon family (DESIGN.md §8)
+			const PRAYER_ICONS = {
+				fajr: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><path d="M12 6v2M6.8 9.2l1.4 1.4M17.2 9.2l-1.4 1.4M4 16h16M8 16a4 4 0 0 1 8 0" /></svg>`,
+				dhuhr: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M3 12h2M19 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></svg>`,
+				asr: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 4v1.5M5.6 5.6l1.1 1.1M18.4 5.6l-1.1 1.1M4 12h1.5M18.5 12H20M4 18.5h16" /></svg>`,
+				maghrib: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><path d="M4 15h16M7 15a5 5 0 0 1 10 0M6.5 19h11" /></svg>`,
+				isha: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px] shrink-0" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z" /></svg>`,
+			};
+
+			function safeParseJSON(value, fallback) {
+				try {
+					const parsed = JSON.parse(value);
+					return parsed ?? fallback;
+				} catch {
+					return fallback;
+				}
+			}
+
+			// State
+			let locations = safeParseJSON(localStorage.getItem("savedLocations"), []);
+			if (!Array.isArray(locations)) locations = [];
+
+			let currentLocationId = localStorage.getItem("currentLocationId");
+			let currentCalculationMethod =
+				localStorage.getItem("currentCalculationMethod") || "MuslimWorldLeague";
+
+			if (currentCalculationMethod === "North America") {
+				currentCalculationMethod = "NorthAmerica";
+				localStorage.setItem("currentCalculationMethod", currentCalculationMethod);
+			}
+
+			let currentAdjustments = Object.assign(
+				{},
+				DEFAULT_ADJUSTMENTS,
+				safeParseJSON(localStorage.getItem("prayerAdjustments"), {})
+			);
+
+			let countdownInterval = null;
+			let activeNextPrayerDate = null;
+			let activeDayKey = null;
+
+			// DOM refs
+			const settingsModal = document.getElementById("settingsModal");
+			const openSettingsBtn = document.getElementById("openSettingsBtn");
+			const closeSettingsBtn = document.getElementById("closeSettingsBtn");
+			const locationSwitchBtn = document.getElementById("locationSwitchBtn");
+			const methodSummaryBtn = document.getElementById("methodSummaryBtn");
+			const emptyStateEl = document.getElementById("emptyState");
+			const emptyLocateBtn = document.getElementById("emptyLocateBtn");
+			const emptyManualBtn = document.getElementById("emptyManualBtn");
+			const prayerContentEl = document.getElementById("prayerContent");
+			const mainErrorEl = document.getElementById("mainError");
+			const settingsStatusEl = document.getElementById("settingsStatus");
+			const settingsErrorEl = document.getElementById("settingsError");
+			const calculationMethodEl = document.getElementById("calculationMethod");
+			const locationForm = document.getElementById("locationForm");
+			const adjustmentsForm = document.getElementById("adjustmentsForm");
+			const getCurrentLocationBtn = document.getElementById(
+				"getCurrentLocationBtn"
+			);
+			const resetAdjustmentsBtn = document.getElementById(
+				"resetAdjustmentsBtn"
+			);
+
+			// Build static 24-hour engraved dial ticks (12 noon at top = -90deg in SVG)
+			function initDialFace() {
+				const ticksGroup = document.getElementById("dialTicks");
+				if (!ticksGroup || ticksGroup.childNodes.length > 0) return;
+
+				const cx = 140;
+				const cy = 140;
+				let svg = "";
+
+				for (let h = 0; h < 24; h++) {
+					const angleDeg = ((h - 12) / 24) * 360 - 90;
+					const rad = (angleDeg * Math.PI) / 180;
+					const isCardinal = h % 6 === 0;
+					const rOuter = 128;
+					const rInner = isCardinal ? 117 : 122;
+
+					const x1 = (cx + rInner * Math.cos(rad)).toFixed(2);
+					const y1 = (cy + rInner * Math.sin(rad)).toFixed(2);
+					const x2 = (cx + rOuter * Math.cos(rad)).toFixed(2);
+					const y2 = (cy + rOuter * Math.sin(rad)).toFixed(2);
+
+					svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="${
+						isCardinal ? "1.3" : "0.9"
+					}" style="color: var(--qi-ink-muted); opacity: ${
+						isCardinal ? "0.6" : "0.3"
+					}" />`;
+
+					if (isCardinal) {
+						const rLabel = 107;
+						const lx = (cx + rLabel * Math.cos(rad)).toFixed(2);
+						const ly = (cy + rLabel * Math.sin(rad) + 3).toFixed(2);
+						const label = String(h).padStart(2, "0");
+						svg += `<text x="${lx}" y="${ly}" text-anchor="middle" font-size="8.5" font-weight="500" style="fill: var(--qi-ink-muted); opacity: 0.7; font-variant-numeric: tabular-nums">${label}</text>`;
+					}
+				}
+
+				ticksGroup.innerHTML = svg;
+			}
+
+			function dateToDialAngle(date) {
+				const d = dayjs(date);
+				const hours = d.hour() + d.minute() / 60 + d.second() / 3600;
+				// 12:00 noon sits at top (-90deg), 06:00 left (-180deg), 18:00 right (0deg)
+				return ((hours - 12) / 24) * 360 - 90;
+			}
+
+			function polarPoint(cx, cy, r, angleDeg) {
+				const rad = (angleDeg * Math.PI) / 180;
+				return {
+					x: cx + r * Math.cos(rad),
+					y: cy + r * Math.sin(rad),
+				};
+			}
+
+			function renderDialState(prayerTimes, nextKey, isTomorrowNext) {
+				const cx = 140;
+				const cy = 140;
+				const rTrack = 123;
+
+				// Daylight arc from sunrise to maghrib
+				const sunriseAngle = dateToDialAngle(prayerTimes.sunrise);
+				const maghribAngle = dateToDialAngle(prayerTimes.maghrib);
+				const startPt = polarPoint(cx, cy, rTrack, sunriseAngle);
+				const endPt = polarPoint(cx, cy, rTrack, maghribAngle);
+				let sweep = maghribAngle - sunriseAngle;
+				if (sweep < 0) sweep += 360;
+				const largeArc = sweep > 180 ? 1 : 0;
+
+				document
+					.getElementById("dialDaylightArc")
+					.setAttribute(
+						"d",
+						`M ${startPt.x.toFixed(2)} ${startPt.y.toFixed(
+							2
+						)} A ${rTrack} ${rTrack} 0 ${largeArc} 1 ${endPt.x.toFixed(
+							2
+						)} ${endPt.y.toFixed(2)}`
+					);
+
+				// Calibrated prayer markers
+				const keys = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
+				let marksSvg = "";
+				keys.forEach((key) => {
+					const pt = polarPoint(cx, cy, rTrack, dateToDialAngle(prayerTimes[key]));
+					const isHighlighted = nextKey === key;
+					if (isHighlighted) {
+						marksSvg += `<circle cx="${pt.x.toFixed(2)}" cy="${pt.y.toFixed(
+							2
+						)}" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2" style="color: var(--qi-brass-mark); opacity: 0.45" />`;
+						marksSvg += `<circle cx="${pt.x.toFixed(2)}" cy="${pt.y.toFixed(
+							2
+						)}" r="3.6" style="fill: var(--qi-brass-mark)" />`;
+					} else {
+						marksSvg += `<circle cx="${pt.x.toFixed(2)}" cy="${pt.y.toFixed(
+							2
+						)}" r="2.4" style="fill: var(--qi-ink-secondary); opacity: 0.6" />`;
+					}
+				});
+				document.getElementById("dialPrayerMarks").innerHTML = marksSvg;
+
+				renderDialNowIndicator();
+			}
+
+			function renderDialNowIndicator() {
+				const nowGroup = document.getElementById("dialNowMarker");
+				if (!nowGroup) return;
+				const cx = 140;
+				const cy = 140;
+				const angle = dateToDialAngle(new Date());
+				const inner = polarPoint(cx, cy, 114, angle);
+				const outer = polarPoint(cx, cy, 132, angle);
+				nowGroup.innerHTML = `<line x1="${inner.x.toFixed(
+					2
+				)}" y1="${inner.y.toFixed(2)}" x2="${outer.x.toFixed(
+					2
+				)}" y2="${outer.y.toFixed(
+					2
+				)}" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color: var(--qi-ink)" />`;
+			}
+
+			function updateDates() {
+				const now = new Date();
+				activeDayKey = dayjs(now).format("YYYY-MM-DD");
+				document.getElementById("currentDate").textContent =
+					dayjs(now).format("ddd, DD MMM YYYY");
+				updateHijriDate(now);
+			}
+
+			function updateHijriDate(currentDate) {
 				const months = [
 					"Muharram",
 					"Safar",
@@ -406,64 +1007,70 @@
 					"Dhu al-Hijjah",
 				];
 
-				const currentDate = new Date();
+				try {
+					const day = new Intl.DateTimeFormat("en-u-ca-islamic", {
+						day: "numeric",
+					}).format(currentDate);
 
-				// Get numeric values for day, month, and year
-				const day = new Intl.DateTimeFormat("en-u-ca-islamic", {
-					day: "numeric",
-				}).format(currentDate);
+					const monthIndex =
+						parseInt(
+							new Intl.DateTimeFormat("en-u-ca-islamic", {
+								month: "numeric",
+							}).format(currentDate),
+							10
+						) - 1;
 
-				// Month is 1-based in the formatter but 0-based in our array
-				const monthIndex =
-					parseInt(
-						new Intl.DateTimeFormat("en-u-ca-islamic", {
-							month: "numeric",
-						}).format(currentDate)
-					) - 1;
+					const year = new Intl.DateTimeFormat("en-u-ca-islamic", {
+						year: "numeric",
+					}).format(currentDate);
 
-				const year = new Intl.DateTimeFormat("en-u-ca-islamic", {
-					year: "numeric",
-				}).format(currentDate);
+					const yearMatch = year.match(/\d+/);
+					const yearValue = yearMatch ? yearMatch[0] : year;
+					const monthName = months[monthIndex] || "";
 
-				const yearValue = year.match(/\d+/)[0];
-
-				// Format using your custom month names
-				const formattedDate = `${day} ${months[monthIndex]} ${yearValue}`;
-
-				document.getElementById("hijriDate").innerHTML = formattedDate;
+					document.getElementById(
+						"hijriDate"
+					).textContent = `${day} ${monthName} ${yearValue}`.trim();
+				} catch {
+					document.getElementById("hijriDate").textContent = "—";
+				}
 			}
 
-			getHijriDate();
-
-			// Initialize locations from localStorage
-			let locations = JSON.parse(localStorage.getItem("savedLocations")) || [];
-			let currentLocationId = localStorage.getItem("currentLocationId");
-			let currentCalculationMethod = localStorage.getItem(
-				"currentCalculationMethod"
-			);
-
-			setTimeout(() => {
-				if (!currentLocationId) {
-					const errorEl = document.getElementById("errorMessage");
-					errorEl.innerHTML = "Error: Please set a location from settings!";
-					errorEl.classList.add(
-						"block",
-						"w-full",
-						"p-4",
-						"max-w-xl",
-						"mx-auto",
-						"text-center",
-						"text-red-500",
-						"text-sm"
-					);
+			function showMainError(message) {
+				if (!message) {
+					mainErrorEl.textContent = "";
+					mainErrorEl.classList.add("hidden");
+					return;
 				}
-				if (!currentCalculationMethod) {
-					localStorage.setItem("currentCalculationMethod", "MuslimWorldLeague");
-					currentCalculationMethod = "MuslimWorldLeague";
-				}
-				document.getElementById("calculationMethod").value =
-					currentCalculationMethod;
-			}, 100);
+				mainErrorEl.textContent = message;
+				mainErrorEl.classList.remove("hidden");
+			}
+
+			function clearSettingsMessages() {
+				settingsStatusEl.textContent = "";
+				settingsStatusEl.classList.add("hidden");
+				settingsErrorEl.textContent = "";
+				settingsErrorEl.classList.add("hidden");
+			}
+
+			function showSettingsStatus(message) {
+				settingsErrorEl.textContent = "";
+				settingsErrorEl.classList.add("hidden");
+				settingsStatusEl.textContent = message;
+				settingsStatusEl.classList.remove("hidden");
+			}
+
+			function showSettingsError(message) {
+				settingsStatusEl.textContent = "";
+				settingsStatusEl.classList.add("hidden");
+				settingsErrorEl.textContent = message;
+				settingsErrorEl.classList.remove("hidden");
+			}
+
+			function getActiveLocation() {
+				if (!currentLocationId) return null;
+				return locations.find((loc) => loc.id === currentLocationId) || null;
+			}
 
 			function loadAdjustments() {
 				document.getElementById("fajrAdjustment").value =
@@ -477,49 +1084,171 @@
 					currentAdjustments.isha;
 			}
 
-			function resetAdjustments() {
-				document.getElementById("fajrAdjustment").value = 0;
-				document.getElementById("dhuhrAdjustment").value = 0;
-				document.getElementById("asrAdjustment").value = 0;
-				document.getElementById("maghribAdjustment").value = 0;
-				document.getElementById("ishaAdjustment").value = 0;
-
-				saveAdjustments(); // Save the reset values
-			}
-
-			function openSettings() {
-				document.getElementById("settingsModal").style.display = "block";
+			function openSettings(focusFieldId) {
+				clearSettingsMessages();
+				calculationMethodEl.value = currentCalculationMethod;
+				const active = getActiveLocation();
+				if (active) {
+					document.getElementById("locationName").value = active.name;
+					document.getElementById("latitude").value = active.latitude;
+					document.getElementById("longitude").value = active.longitude;
+				}
 				refreshSavedLocations();
 				loadAdjustments();
-			}
-
-			function closeSettings() {
-				document.getElementById("settingsModal").style.display = "none";
-			}
-
-			function getCurrentLocation() {
-				if (navigator.geolocation) {
-					navigator.geolocation.getCurrentPosition(
-						(position) => {
-							document.getElementById("latitude").value =
-								position.coords.latitude;
-							document.getElementById("longitude").value =
-								position.coords.longitude;
-						},
-						(error) => {
-							alert("Error getting location: " + error.message);
-						}
-					);
+				if (!settingsModal.open) {
+					settingsModal.showModal();
+				}
+				if (focusFieldId) {
+					const el = document.getElementById(focusFieldId);
+					if (el) el.focus();
 				}
 			}
 
-			function saveLocation() {
-				const name = document.getElementById("locationName").value;
-				const lat = parseFloat(document.getElementById("latitude").value);
-				const lng = parseFloat(document.getElementById("longitude").value);
+			function closeSettings() {
+				if (settingsModal.open) {
+					settingsModal.close();
+				}
+			}
 
-				if (!name || isNaN(lat) || isNaN(lng)) {
-					alert("Please fill in all fields correctly");
+			// Fallback light-dismiss for browsers without native dialog closedby="any"
+			if (!("closedBy" in HTMLDialogElement.prototype)) {
+				const isOutside = (e, dialog) => {
+					const r = dialog.getBoundingClientRect();
+					return (
+						e.clientX < r.left ||
+						e.clientX > r.right ||
+						e.clientY < r.top ||
+						e.clientY > r.bottom
+					);
+				};
+				let pressedOutside = false;
+				settingsModal.addEventListener("pointerdown", (e) => {
+					pressedOutside = isOutside(e, settingsModal);
+				});
+				settingsModal.addEventListener("pointerup", (e) => {
+					if (pressedOutside && isOutside(e, settingsModal)) {
+						settingsModal.close();
+					}
+					pressedOutside = false;
+				});
+			}
+
+			function requestGeolocation({ buttonEl, autoSave }) {
+				if (!navigator.geolocation) {
+					const msg =
+						"Geolocation is not supported by your browser. Please enter your coordinates manually.";
+					if (settingsModal.open) showSettingsError(msg);
+					else showMainError(msg);
+					return;
+				}
+
+				const originalText = buttonEl.textContent;
+				buttonEl.disabled = true;
+				buttonEl.setAttribute("aria-busy", "true");
+				buttonEl.textContent = "Locating…";
+				showMainError("");
+				clearSettingsMessages();
+
+				navigator.geolocation.getCurrentPosition(
+					(position) => {
+						buttonEl.disabled = false;
+						buttonEl.removeAttribute("aria-busy");
+						buttonEl.textContent = originalText;
+
+						const lat = Number(position.coords.latitude.toFixed(6));
+						const lng = Number(position.coords.longitude.toFixed(6));
+
+						document.getElementById("latitude").value = lat;
+						document.getElementById("longitude").value = lng;
+
+						const nameInput = document.getElementById("locationName");
+						if (!nameInput.value.trim()) {
+							nameInput.value = "Current Location";
+						}
+
+						if (autoSave) {
+							const location = {
+								id: Date.now().toString(),
+								name: "Current Location",
+								latitude: lat,
+								longitude: lng,
+							};
+							locations.push(location);
+							localStorage.setItem(
+								"savedLocations",
+								JSON.stringify(locations)
+							);
+							setCurrentLocation(location.id);
+						} else {
+							showSettingsStatus(
+								"Coordinates detected. Review the location name and click Save Location."
+							);
+							nameInput.focus();
+							nameInput.select();
+						}
+					},
+					(error) => {
+						buttonEl.disabled = false;
+						buttonEl.removeAttribute("aria-busy");
+						buttonEl.textContent = originalText;
+
+						let msg = "Could not detect your location. ";
+						if (error.code === 1) {
+							msg +=
+								"Location permission was denied. Please enable it in your browser or enter coordinates manually.";
+						} else if (error.code === 2) {
+							msg +=
+								"Location information is currently unavailable. Try again or enter coordinates manually.";
+						} else if (error.code === 3) {
+							msg +=
+								"The location request timed out. Try again or enter coordinates manually.";
+						} else {
+							msg += error.message || "Please enter coordinates manually.";
+						}
+
+						if (settingsModal.open) showSettingsError(msg);
+						else showMainError(msg);
+					},
+					{ enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+				);
+			}
+
+			function clearLocationInvalidStates() {
+				["locationName", "latitude", "longitude"].forEach((id) => {
+					document.getElementById(id).removeAttribute("aria-invalid");
+				});
+			}
+
+			function saveLocation(event) {
+				if (event) event.preventDefault();
+				clearLocationInvalidStates();
+
+				const nameInput = document.getElementById("locationName");
+				const latInput = document.getElementById("latitude");
+				const lngInput = document.getElementById("longitude");
+
+				const name = nameInput.value.trim();
+				const lat = parseFloat(latInput.value);
+				const lng = parseFloat(lngInput.value);
+
+				if (!name) {
+					nameInput.setAttribute("aria-invalid", "true");
+					showSettingsError("Please enter a location name.");
+					nameInput.focus();
+					return;
+				}
+
+				if (isNaN(lat) || lat < -90 || lat > 90) {
+					latInput.setAttribute("aria-invalid", "true");
+					showSettingsError("Latitude must be a number between -90 and 90.");
+					latInput.focus();
+					return;
+				}
+
+				if (isNaN(lng) || lng < -180 || lng > 180) {
+					lngInput.setAttribute("aria-invalid", "true");
+					showSettingsError("Longitude must be a number between -180 and 180.");
+					lngInput.focus();
 					return;
 				}
 
@@ -533,217 +1262,313 @@
 				locations.push(location);
 				localStorage.setItem("savedLocations", JSON.stringify(locations));
 
-				// Set as current location
 				setCurrentLocation(location.id);
-
-				refreshSavedLocations();
 				closeSettings();
-				updatePrayerTimes();
 			}
 
 			function setCurrentLocation(locationId) {
+				const location = locations.find((loc) => loc.id === locationId);
+				if (!location) return;
+
 				currentLocationId = locationId;
 				localStorage.setItem("currentLocationId", locationId);
-				const location = locations.find((loc) => loc.id === locationId);
-				if (location) {
-					document.getElementById("latitude").value = location.latitude;
-					document.getElementById("longitude").value = location.longitude;
-					document.getElementById("locationName").value = location.name;
 
-					refreshSavedLocations();
-					updatePrayerTimes();
+				document.getElementById("latitude").value = location.latitude;
+				document.getElementById("longitude").value = location.longitude;
+				document.getElementById("locationName").value = location.name;
+
+				refreshSavedLocations();
+				updatePrayerTimes();
+				if (settingsModal.open) {
+					showSettingsStatus(`Switched active location to "${location.name}".`);
 				}
 			}
 
 			function deleteLocation(locationId) {
+				const target = locations.find((loc) => loc.id === locationId);
 				locations = locations.filter((loc) => loc.id !== locationId);
 				localStorage.setItem("savedLocations", JSON.stringify(locations));
+
 				if (currentLocationId === locationId) {
-					currentLocationId = null;
-					localStorage.removeItem("currentLocationId");
+					if (locations.length > 0) {
+						setCurrentLocation(locations[0].id);
+					} else {
+						currentLocationId = null;
+						localStorage.removeItem("currentLocationId");
+						document.getElementById("locationName").value = "";
+						document.getElementById("latitude").value = "";
+						document.getElementById("longitude").value = "";
+						renderEmptyState();
+					}
 				}
+
 				refreshSavedLocations();
+				if (target && settingsModal.open) {
+					showSettingsStatus(`Deleted "${target.name}".`);
+				}
 			}
-
-			// Define your function
-			function onCalculationMethodChange(event) {
-				const selectedCalculationMethod = event.target.value; // Get the selected value
-				console.log("Selected value:", selectedCalculationMethod);
-				localStorage.setItem(
-					"currentCalculationMethod",
-					selectedCalculationMethod
-				);
-				currentCalculationMethod = selectedCalculationMethod;
-
-				updatePrayerTimes();
-			}
-
-			// Get the select element
-			const selectElement = document.getElementById("calculationMethod");
-
-			// Add the change event listener
-			selectElement.addEventListener("change", onCalculationMethodChange);
 
 			function refreshSavedLocations() {
-				const container = document.getElementById("savedLocations");
-				const currLocation = localStorage.getItem("currentLocationId");
+				const list = document.getElementById("savedLocationsList");
+				list.replaceChildren();
 
-				container.innerHTML =
-					'<h3 class="text-lg font-medium mb-2">Saved Locations</h3>';
+				if (locations.length === 0) {
+					const emptyLi = document.createElement("li");
+					emptyLi.className = "py-2 text-sm";
+					emptyLi.style.color = "var(--qi-ink-secondary)";
+					emptyLi.textContent =
+						"No locations saved yet. Add a location above to switch easily.";
+					list.appendChild(emptyLi);
+					return;
+				}
 
 				locations.forEach((location) => {
-					const card = document.createElement("div");
-					card.className = `bg-white/10 p-4 rounded-xl mb-3 hover:bg-white/20 ${
-						currLocation === location.id ? "border border-white" : ""
-					}`;
-					card.innerHTML = `
-						<div class="flex justify-between items-center">
-							<div>
-								<div class="font-medium">${location.name}</div>
-								<div class="text-sm text-white/60">${location.latitude}, ${
+					const isActive = currentLocationId === location.id;
+					const item = document.createElement("li");
+					item.className = "py-3 flex items-center justify-between gap-3";
+					item.style.borderColor = "var(--qi-border)";
+
+					const info = document.createElement("div");
+					info.className = "min-w-0";
+
+					const titleRow = document.createElement("div");
+					titleRow.className = "flex items-center gap-2";
+
+					const nameSpan = document.createElement("span");
+					nameSpan.className = "font-medium text-sm truncate";
+					nameSpan.style.color = "var(--qi-ink)";
+					nameSpan.textContent = location.name;
+					titleRow.appendChild(nameSpan);
+
+					if (isActive) {
+						const badge = document.createElement("span");
+						badge.className = "shrink-0 text-[11px] font-medium";
+						badge.style.color = "var(--qi-brass-text)";
+						badge.textContent = "· Active";
+						titleRow.appendChild(badge);
+					}
+
+					const coords = document.createElement("div");
+					coords.className = "text-xs tabular-nums mt-0.5";
+					coords.style.color = "var(--qi-ink-muted)";
+					coords.textContent = `${Number(location.latitude).toFixed(4)}, ${Number(
 						location.longitude
-					}</div>
-							</div>
-							<div class="flex space-x-2 text-sm">
-								<button onclick="setCurrentLocation('${location.id}')" class="text-blue-300 ${
-						currLocation === location.id ? "hidden" : ""
-					}">Use</button>
-								<button onclick="deleteLocation('${
-									location.id
-								}')" class="text-red-300">Delete</button>
-							</div>
-						</div>
-					`;
-					container.appendChild(card);
+					).toFixed(4)}`;
+
+					info.appendChild(titleRow);
+					info.appendChild(coords);
+
+					const actions = document.createElement("div");
+					actions.className = "flex items-center gap-2 shrink-0";
+
+					if (!isActive) {
+						const useBtn = document.createElement("button");
+						useBtn.type = "button";
+						useBtn.className = "qi-btn-secondary text-xs px-3";
+						useBtn.style.minHeight = "38px";
+						useBtn.textContent = "Use";
+						useBtn.setAttribute("aria-label", `Use ${location.name}`);
+						useBtn.addEventListener("click", () =>
+							setCurrentLocation(location.id)
+						);
+						actions.appendChild(useBtn);
+					}
+
+					const delBtn = document.createElement("button");
+					delBtn.type = "button";
+					delBtn.className = "qi-btn-danger text-xs px-3";
+					delBtn.textContent = "Delete";
+					delBtn.setAttribute("aria-label", `Delete ${location.name}`);
+					delBtn.addEventListener("click", () => deleteLocation(location.id));
+					actions.appendChild(delBtn);
+
+					item.appendChild(info);
+					item.appendChild(actions);
+					list.appendChild(item);
 				});
 			}
 
-			// Add this to initialize the adjustments from localStorage
-			let defaultAdjustments = {
-				fajr: 0,
-				dhuhr: 0,
-				asr: 0,
-				maghrib: 0,
-				isha: 0,
-			};
+			function parseAdjustmentValue(id) {
+				const raw = document.getElementById(id).value.trim();
+				if (raw === "") return 0;
+				const parsed = parseInt(raw, 10);
+				if (isNaN(parsed)) return null;
+				if (parsed < -60 || parsed > 60) return null;
+				return parsed;
+			}
 
-			// Initialize adjustments from localStorage or use defaults
-			let currentAdjustments =
-				JSON.parse(localStorage.getItem("prayerAdjustments")) ||
-				defaultAdjustments;
+			function saveAdjustments(event) {
+				if (event) event.preventDefault();
 
-			// Add this function to save the adjustments
-			function saveAdjustments() {
-				const fajrAdj =
-					parseInt(document.getElementById("fajrAdjustment").value) || 0;
-				const dhuhrAdj =
-					parseInt(document.getElementById("dhuhrAdjustment").value) || 0;
-				const asrAdj =
-					parseInt(document.getElementById("asrAdjustment").value) || 0;
-				const maghribAdj =
-					parseInt(document.getElementById("maghribAdjustment").value) || 0;
-				const ishaAdj =
-					parseInt(document.getElementById("ishaAdjustment").value) || 0;
+				const fields = [
+					["fajr", "fajrAdjustment", "Fajr"],
+					["dhuhr", "dhuhrAdjustment", "Dhuhr"],
+					["asr", "asrAdjustment", "Asr"],
+					["maghrib", "maghribAdjustment", "Maghrib"],
+					["isha", "ishaAdjustment", "Isha"],
+				];
 
-				currentAdjustments = {
-					fajr: fajrAdj,
-					dhuhr: dhuhrAdj,
-					asr: asrAdj,
-					maghrib: maghribAdj,
-					isha: ishaAdj,
-				};
+				const nextAdjustments = {};
+				for (const [key, id, label] of fields) {
+					const input = document.getElementById(id);
+					input.removeAttribute("aria-invalid");
+					const val = parseAdjustmentValue(id);
+					if (val === null) {
+						input.setAttribute("aria-invalid", "true");
+						showSettingsError(
+							`${label} adjustment must be a whole number between -60 and 60 minutes.`
+						);
+						input.focus();
+						return;
+					}
+					nextAdjustments[key] = val;
+				}
 
+				currentAdjustments = nextAdjustments;
 				localStorage.setItem(
 					"prayerAdjustments",
 					JSON.stringify(currentAdjustments)
 				);
 
-				closeSettings();
 				updatePrayerTimes();
+				showSettingsStatus("Prayer time adjustments saved.");
 			}
 
-			function updatePrayerTimes() {
-				const latitude = parseFloat(document.getElementById("latitude").value);
-				const longitude = parseFloat(
-					document.getElementById("longitude").value
+			function resetAdjustments() {
+				currentAdjustments = Object.assign({}, DEFAULT_ADJUSTMENTS);
+				localStorage.setItem(
+					"prayerAdjustments",
+					JSON.stringify(currentAdjustments)
 				);
+				loadAdjustments();
+				updatePrayerTimes();
+				showSettingsStatus("Adjustments reset to 0 minutes.");
+			}
 
-				document.getElementById("currentLocationLabel").innerHTML =
-					document.getElementById("locationName").value;
-
-				// clear error
-				if (currentLocationId) {
-					document.getElementById("errorMessage").innerHTML = "";
+			function getCalculationParams(method) {
+				switch (method) {
+					case "MuslimWorldLeague":
+						return adhan.CalculationMethod.MuslimWorldLeague();
+					case "Egyptian":
+						return adhan.CalculationMethod.Egyptian();
+					case "Karachi":
+						return adhan.CalculationMethod.Karachi();
+					case "UmmAlQura":
+						return adhan.CalculationMethod.UmmAlQura();
+					case "Dubai":
+						return adhan.CalculationMethod.Dubai();
+					case "MoonsightingCommittee":
+						return adhan.CalculationMethod.MoonsightingCommittee();
+					case "NorthAmerica":
+						return adhan.CalculationMethod.NorthAmerica();
+					case "Kuwait":
+						return adhan.CalculationMethod.Kuwait();
+					case "Qatar":
+						return adhan.CalculationMethod.Qatar();
+					case "Singapore":
+						return adhan.CalculationMethod.Singapore();
+					case "Turkey":
+						return adhan.CalculationMethod.Turkey();
+					default:
+						return adhan.CalculationMethod.MuslimWorldLeague();
 				}
+			}
 
-				if (isNaN(latitude) || isNaN(longitude)) {
-					alert("Please enter valid coordinates");
+			function stopCountdown() {
+				if (countdownInterval !== null) {
+					clearInterval(countdownInterval);
+					countdownInterval = null;
+				}
+			}
+
+			function renderEmptyState() {
+				stopCountdown();
+				activeNextPrayerDate = null;
+				document.getElementById("currentLocationLabel").textContent =
+					"Set your location";
+				prayerContentEl.classList.add("hidden");
+				emptyStateEl.classList.remove("hidden");
+			}
+
+			function updateCountdown() {
+				if (!activeNextPrayerDate) return;
+
+				const now = dayjs();
+				const todayKey = now.format("YYYY-MM-DD");
+				if (todayKey !== activeDayKey) {
+					updateDates();
+					updatePrayerTimes();
 					return;
 				}
 
-				const coordinates = new adhan.Coordinates(latitude, longitude);
-				let params;
+				const futureDate = dayjs(activeNextPrayerDate);
+				const diff = futureDate.diff(now);
 
-				// Get the calculation method parameters
-				switch (currentCalculationMethod) {
-					case "MuslimWorldLeague":
-						params = adhan.CalculationMethod.MuslimWorldLeague();
-						break;
-					case "Egyptian":
-						params = adhan.CalculationMethod.Egyptian();
-						break;
-					case "Karachi":
-						params = adhan.CalculationMethod.Karachi();
-						break;
-					case "UmmAlQura":
-						params = adhan.CalculationMethod.UmmAlQura();
-						break;
-					case "Dubai":
-						params = adhan.CalculationMethod.Dubai();
-						break;
-					case "MoonsightingCommittee":
-						params = adhan.CalculationMethod.MoonsightingCommittee();
-						break;
-					case "NorthAmerica":
-						params = adhan.CalculationMethod.NorthAmerica();
-						break;
-					case "Kuwait":
-						params = adhan.CalculationMethod.Kuwait();
-						break;
-					case "Qatar":
-						params = adhan.CalculationMethod.Qatar();
-						break;
-					case "Singapore":
-						params = adhan.CalculationMethod.Singapore();
-						break;
-					case "Turkey":
-						params = adhan.CalculationMethod.Turkey();
-						break;
-					default:
-						params = adhan.CalculationMethod.MuslimWorldLeague();
+				if (diff <= 0) {
+					updatePrayerTimes();
+					return;
 				}
 
-				params.adjustments = currentAdjustments;
+				const duration = dayjs.duration(diff);
+				const hours = Math.floor(duration.asHours());
+				const minutes = duration.minutes();
 
-				const date = new Date();
-				const prayerTimes = new adhan.PrayerTimes(coordinates, date, params);
+				let outText = "";
+				if (hours > 0) {
+					outText += `${hours} hr`;
+				}
+				if (minutes > 0) {
+					outText += `${outText ? " " : ""}${minutes} min`;
+				}
+				if (!outText) {
+					outText = "< 1 min";
+				}
 
+				document.getElementById("nextPrayerTimeTill").textContent = `in ${outText}`;
+				renderDialNowIndicator();
+			}
+
+			function updatePrayerTimes() {
+				const active = getActiveLocation();
+				if (!active) {
+					renderEmptyState();
+					return;
+				}
+
+				const latitude = Number(active.latitude);
+				const longitude = Number(active.longitude);
+
+				if (
+					isNaN(latitude) ||
+					isNaN(longitude) ||
+					latitude < -90 ||
+					latitude > 90 ||
+					longitude < -180 ||
+					longitude > 180
+				) {
+					renderEmptyState();
+					showMainError(
+						"Saved location has invalid coordinates. Please update it in Settings."
+					);
+					return;
+				}
+
+				showMainError("");
+				emptyStateEl.classList.add("hidden");
+				prayerContentEl.classList.remove("hidden");
+				document.getElementById("currentLocationLabel").textContent =
+					active.name;
+
+				const coordinates = new adhan.Coordinates(latitude, longitude);
+				const params = getCalculationParams(currentCalculationMethod);
+				params.adjustments = Object.assign({}, currentAdjustments);
+
+				const now = new Date();
+				const prayerTimes = new adhan.PrayerTimes(coordinates, now, params);
 				const sunnahTimes = new adhan.SunnahTimes(prayerTimes);
-
-				const sunnahTimesArr = [
-					{
-						name: "Middle of night",
-						time: dayjs(sunnahTimes.middleOfTheNight).format("hh:mm A"),
-					},
-					{
-						name: "Last 3rd",
-						time: dayjs(sunnahTimes.lastThirdOfTheNight).format("hh:mm A"),
-					},
-				];
 
 				const timeNames = {
 					fajr: "Fajr",
-					sunrise: "Sunrise",
 					dhuhr: "Dhuhr",
 					asr: "Asr",
 					maghrib: "Maghrib",
@@ -756,120 +1581,208 @@
 					maghrib: { before: 0, after: 2 },
 					isha: { before: 0, after: 2 },
 				};
-				var next = prayerTimes.nextPrayer();
-				var nextPrayerTime = prayerTimes.timeForPrayer(next);
 
+				const current = prayerTimes.currentPrayer();
+				// Update subtle ambient light period (DESIGN.md §5)
+				const validPeriods = [
+					"fajr",
+					"sunrise",
+					"dhuhr",
+					"asr",
+					"maghrib",
+					"isha",
+				];
+				document.body.dataset.period = validPeriods.includes(current)
+					? current
+					: "isha";
+
+				let next = prayerTimes.nextPrayer();
+				let nextPrayerTime = prayerTimes.timeForPrayer(next);
+				let isTomorrowNext = false;
+
+				if (!next || next === "none" || !nextPrayerTime) {
+					const tomorrow = new Date(now);
+					tomorrow.setDate(tomorrow.getDate() + 1);
+					const tomorrowParams = getCalculationParams(currentCalculationMethod);
+					tomorrowParams.adjustments = Object.assign({}, currentAdjustments);
+					const tomorrowTimes = new adhan.PrayerTimes(
+						coordinates,
+						tomorrow,
+						tomorrowParams
+					);
+					next = "fajr";
+					nextPrayerTime = tomorrowTimes.fajr;
+					isTomorrowNext = true;
+				}
+
+				// Update Signature Dial
+				initDialFace();
+				renderDialState(prayerTimes, next, isTomorrowNext);
+
+				// Render daily prayer ledger (flat horological rows, not generic cards)
+				const prayerListEl = document.getElementById("prayerTimes");
 				let html = "";
 				for (const [key, name] of Object.entries(timeNames)) {
-					html += `<div>`;
 					const time = dayjs(prayerTimes[key]).format("hh:mm A");
-					if (name !== "Sunrise") {
-						html += `<div class="flex items-center space-x-2 ${
-							next === key ? "text-orange-400" : "text-white/80"
-						}">
-								<span class="shrink-0">`;
-						if (name === "Fajr" || name === "Maghrib" || name === "Isha") {
-							html += `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 fill-blue-500">
-										<path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd" />
-										</svg>`;
-						} else {
-							html += `<svg  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 fill-yellow-500">
-								<path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.166a.75.75 0 00-1.06-1.06l-1.591 1.59a.75.75 0 101.06 1.061l1.591-1.59zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5H21a.75.75 0 01.75.75zM17.834 18.894a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 10-1.061 1.06l1.59 1.591zM12 18a.75.75 0 01.75.75V21a.75.75 0 01-1.5 0v-2.25A.75.75 0 0112 18zM7.758 17.303a.75.75 0 00-1.061-1.06l-1.591 1.59a.75.75 0 001.06 1.061l1.591-1.59zM6 12a.75.75 0 01-.75.75H3a.75.75 0 010-1.5h2.25A.75.75 0 016 12zM6.697 7.757a.75.75 0 001.06-1.06l-1.59-1.591a.75.75 0 00-1.061 1.06l1.59 1.591z" />
-							</svg>`;
-						}
+					const isNext = !isTomorrowNext && next === key;
+					const isCurrent = current === key;
 
-						html += `			</span>
-								<h3 class="grow text-xl font-medium">${name}</h3>
-								<span class="shrink-0 text-lg">${time}</span>
-							</div>`;
+					const rowClass = isNext
+						? "qi-ledger-row qi-ledger-row--next px-4 py-3.5 my-1"
+						: isCurrent
+						? "qi-ledger-row qi-ledger-row--current px-4 py-3"
+						: "qi-ledger-row px-4 py-3";
 
-						html += `<div class="flex items-center px-1 pt-1">`;
+					const iconColor = isNext
+						? "var(--qi-brass-mark)"
+						: isCurrent
+						? "var(--qi-sage-text)"
+						: "var(--qi-ink-muted)";
 
-						html += `<div class="grow flex items-center space-x-1">`;
-						if (rawatibRakats[key] && rawatibRakats[key].before) {
-							for (let i = 0; i < rawatibRakats[key].before; i++) {
-								html += `<span class="shrink-0 w-[2px] h-[2px] rounded-full bg-sky-600"></span>`;
-							}
-						}
-						html += `</div>`;
+					const statusLabel = isNext
+						? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium" style="color: var(--qi-brass-text)"><span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--qi-brass-mark)" aria-hidden="true"></span>Next</span>`
+						: isCurrent
+						? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium" style="color: var(--qi-sage-text)"><span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--qi-sage-mark)" aria-hidden="true"></span>Now</span>`
+						: "";
 
-						html += `<div class="shrink-0 flex items-center space-x-1">`;
-						if (rawatibRakats[key] && rawatibRakats[key].after) {
-							for (let i = 0; i < rawatibRakats[key].after; i++) {
-								html += `<span class="shrink-0 w-[2px] h-[2px] rounded-full bg-rose-600"></span>`;
-							}
-						}
-						html += `</div>`;
-
-						html += `</div>`;
+					let rawatibHtml = "";
+					const rakats = rawatibRakats[key];
+					if (rakats && (rakats.before || rakats.after)) {
+						const parts = [];
+						if (rakats.before) parts.push(`${rakats.before} before`);
+						if (rakats.after) parts.push(`${rakats.after} after`);
+						rawatibHtml = `<div class="mt-0.5 pl-[30px] text-[11px]" style="color: var(--qi-ink-muted)">Sunnah · ${parts.join(
+							" · "
+						)}</div>`;
 					}
-					html += `</div>`;
+
+					html += `
+						<li class="${rowClass}">
+							<div class="flex items-center gap-3">
+								<span class="shrink-0" style="color: ${iconColor}">${PRAYER_ICONS[key]}</span>
+								<div class="grow flex items-baseline gap-2.5 min-w-0">
+									<span class="font-serif text-[19px] leading-snug ${
+										isNext ? "font-medium" : "font-normal"
+									}">${name}</span>
+									${statusLabel}
+								</div>
+								<span class="shrink-0 text-[15px] tabular-nums ${
+									isNext ? "font-semibold" : "font-medium"
+								}" style="color: ${
+						isNext ? "var(--qi-ink)" : "var(--qi-ink-secondary)"
+					}">${time}</span>
+							</div>
+							${rawatibHtml}
+						</li>`;
 				}
+				prayerListEl.innerHTML = html;
 
-				let sunnahHtml = "";
-				for (const sunnahTime of sunnahTimesArr) {
-					sunnahHtml += `<div>`;
-					sunnahHtml += `<div class="flex items-center space-x-2 text-white/70">
-								`;
+				// Render Sunnah night times
+				const sunnahTimesArr = [
+					{
+						name: "Middle of the night",
+						time: dayjs(sunnahTimes.middleOfTheNight).format("hh:mm A"),
+					},
+					{
+						name: "Last third of the night",
+						time: dayjs(sunnahTimes.lastThirdOfTheNight).format("hh:mm A"),
+					},
+				];
 
-					sunnahHtml += `
-								<h3 class="grow text-sm font-medium">${sunnahTime.name}</h3>
-								<span class="shrink-0 text-sm">${sunnahTime.time}</span>
-							</div>`;
+				document.getElementById("sunnahTimes").innerHTML = sunnahTimesArr
+					.map(
+						(item) => `
+						<li class="flex items-center justify-between gap-2">
+							<span class="text-sm" style="color: var(--qi-ink-secondary)">${item.name}</span>
+							<span class="text-sm font-medium tabular-nums" style="color: var(--qi-ink)">${item.time}</span>
+						</li>`
+					)
+					.join("");
 
-					sunnahHtml += `</div>`;
-				}
-
-				document.getElementById("prayerTimes").innerHTML = html;
-				document.getElementById("sunnahTimes").innerHTML = sunnahHtml;
-				document.getElementById("sunriseTime").innerHTML = dayjs(
+				// Sunrise with AM/PM
+				document.getElementById("sunriseTime").textContent = dayjs(
 					prayerTimes.sunrise
-				).format("hh:mm");
+				).format("hh:mm A");
 
-				updateCountdown(nextPrayerTime);
-				setInterval(updateCountdown(nextPrayerTime), 6000);
+				// Center digital readout inside dial
+				const nextLabel = timeNames[next] || next;
+				document.getElementById("nextPrayerName").textContent = isTomorrowNext
+					? `${nextLabel} · Tomorrow`
+					: nextLabel;
+				document.getElementById("nextPrayerExactTime").textContent = dayjs(
+					nextPrayerTime
+				).format("hh:mm A");
 
-				document.getElementById("nextPrayerName").innerHTML = `${next} in`;
+				// Active method + adjustments summary
+				const hasAdjustments = Object.values(currentAdjustments).some(
+					(v) => Number(v) !== 0
+				);
+				const methodText =
+					METHOD_LABELS[currentCalculationMethod] || currentCalculationMethod;
+				document.getElementById("activeMethodLabel").textContent =
+					hasAdjustments ? `${methodText} · Adjusted` : methodText;
+
+				// Live countdown
+				activeNextPrayerDate = nextPrayerTime;
+				updateCountdown();
+				stopCountdown();
+				countdownInterval = setInterval(updateCountdown, 15000);
 			}
 
-			// Modified initialization
-			document.addEventListener("DOMContentLoaded", () => {
-				if (currentLocationId) {
-					const location = locations.find(
-						(loc) => loc.id === currentLocationId
-					);
-					if (location) {
-						document.getElementById("latitude").value = location.latitude;
-						document.getElementById("longitude").value = location.longitude;
-						document.getElementById("locationName").value = location.name;
-						updatePrayerTimes();
-					}
-				} else {
-					getLocation(); // Fall back to getting current location
-				}
+			// Event listeners
+			openSettingsBtn.addEventListener("click", () => openSettings());
+			closeSettingsBtn.addEventListener("click", () => closeSettings());
+			locationSwitchBtn.addEventListener("click", () =>
+				openSettings("locationName")
+			);
+			methodSummaryBtn.addEventListener("click", () =>
+				openSettings("calculationMethod")
+			);
+			emptyManualBtn.addEventListener("click", () =>
+				openSettings("locationName")
+			);
+			emptyLocateBtn.addEventListener("click", () =>
+				requestGeolocation({ buttonEl: emptyLocateBtn, autoSave: true })
+			);
+			getCurrentLocationBtn.addEventListener("click", () =>
+				requestGeolocation({
+					buttonEl: getCurrentLocationBtn,
+					autoSave: false,
+				})
+			);
+			locationForm.addEventListener("submit", saveLocation);
+			adjustmentsForm.addEventListener("submit", saveAdjustments);
+			resetAdjustmentsBtn.addEventListener("click", resetAdjustments);
+
+			calculationMethodEl.addEventListener("change", (event) => {
+				currentCalculationMethod = event.target.value;
+				localStorage.setItem(
+					"currentCalculationMethod",
+					currentCalculationMethod
+				);
+				updatePrayerTimes();
+				showSettingsStatus(
+					`Calculation method updated to ${
+						METHOD_LABELS[currentCalculationMethod] || currentCalculationMethod
+					}.`
+				);
 			});
 
-			function updateCountdown(date) {
-				const now = dayjs();
-				const futureDate = dayjs(date);
-				const diff = futureDate.diff(now); // Difference in milliseconds
+			document.addEventListener("DOMContentLoaded", () => {
+				initDialFace();
+				updateDates();
+				calculationMethodEl.value = currentCalculationMethod;
 
-				const duration = dayjs.duration(diff); // Convert to duration
-				const hours = Math.floor(duration.asHours());
-				const minutes = duration.minutes();
-
-				let outText = "";
-
-				if (hours) {
-					outText += `${hours} hr`;
+				const active = getActiveLocation();
+				if (active) {
+					document.getElementById("latitude").value = active.latitude;
+					document.getElementById("longitude").value = active.longitude;
+					document.getElementById("locationName").value = active.name;
+					updatePrayerTimes();
+				} else {
+					renderEmptyState();
 				}
-				if (minutes) {
-					outText += ` ${minutes} min`;
-				}
-
-				// Display the countdown
-				document.getElementById("nextPrayerTimeTill").innerHTML = outText;
-			}
+			});
 		</script>
 	</body>
 </html>

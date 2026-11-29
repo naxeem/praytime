@@ -1,8 +1,8 @@
 {
 	"name": "Praytime",
 	"short_name": "Praytime",
-	"theme_color": "#020617",
-	"background_color": "#0F172A",
+	"theme_color": "#E9E0D2",
+	"background_color": "#E9E0D2",
 	"display": "standalone",
 	"orientation": "portrait",
 	"start_url": "index.html",
@@ -56,7 +56,7 @@
 			"purpose": "any"
 		},
 		{
-			"src": "images/icons/icon-maskable_icon_x72.png",
+			"src": "images/icons/maskable_icon_x72.png",
 			"sizes": "72x72",
 			"type": "image/png",
 			"purpose": "maskable"
@@ -70,18 +70,6 @@
 		{
 			"src": "images/icons/maskable_icon_x128.png",
 			"sizes": "128x128",
-			"type": "image/png",
-			"purpose": "maskable"
-		},
-		{
-			"src": "images/icons/maskable_icon_x144.png",
-			"sizes": "144x144",
-			"type": "image/png",
-			"purpose": "maskable"
-		},
-		{
-			"src": "images/icons/maskable_icon_x152.png",
-			"sizes": "152x152",
 			"type": "image/png",
 			"purpose": "maskable"
 		},

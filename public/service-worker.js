@@ -1,25 +1,35 @@
-const version = "0.9-sunn-05";
+const version = "1.0-ux-01";
 const cacheName = `praytime-${version}`;
+const precacheAssets = [
+	"./",
+	"./index.html",
+	"./js/adhan.umd.min.js",
+	"./js/dayjs.min.js",
+	"./js/duration.js",
+	"./style.css",
+];
+
 self.addEventListener("install", (e) => {
 	e.waitUntil(
 		caches.open(cacheName).then((cache) => {
-			return cache
-				.addAll([
-					`./`,
-					`./index.html`,
-					`./js/vue.global.min.js`,
-					`./js/adhan.umd.min.js`,
-					`./js/dayjs.min.js`,
-					`./js/duration.js`,
-					`./style.css`,
-				])
-				.then(() => self.skipWaiting());
+			return cache.addAll(precacheAssets).then(() => self.skipWaiting());
 		})
 	);
 });
 
 self.addEventListener("activate", (event) => {
-	event.waitUntil(self.clients.claim());
+	event.waitUntil(
+		caches
+			.keys()
+			.then((keys) =>
+				Promise.all(
+					keys
+						.filter((key) => key.startsWith("praytime-") && key !== cacheName)
+						.map((key) => caches.delete(key))
+				)
+			)
+			.then(() => self.clients.claim())
+	);
 });
 
 self.addEventListener("fetch", (event) => {

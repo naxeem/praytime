@@ -4,7 +4,8 @@ module.exports = {
 	theme: {
 		extend: {
 			fontFamily: {
-				montserrat: ["Montserrat", "sans-serif"],
+				sans: ['"Instrument Sans"', "system-ui", "-apple-system", "sans-serif"],
+				serif: ['"Newsreader"', "Georgia", "Cambria", "serif"],
 			},
 		},
 	},

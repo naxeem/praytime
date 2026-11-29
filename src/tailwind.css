@@ -1,3 +1,381 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+	color-scheme: light dark;
+
+	/* Raw material palette — Light (Limestone & Warm Paper) */
+	--qi-canvas-light: #e9e0d2;
+	--qi-surface-light: #f4efe6;
+	--qi-surface-raised-light: #f9f6f0;
+	--qi-recessed-light: #dfd5c4;
+	--qi-border-light: rgba(87, 78, 68, 0.18);
+	--qi-border-strong-light: rgba(87, 78, 68, 0.32);
+	--qi-ink-light: #252923;
+	--qi-ink-secondary-light: #574e44;
+	--qi-ink-muted-light: #63594e;
+	--qi-brass-text-light: #8f5828;
+	--qi-brass-mark-light: #c68b55;
+	--qi-sage-text-light: #4f5742;
+	--qi-sage-mark-light: #8d9174;
+	--qi-btn-primary-bg-light: #252923;
+	--qi-btn-primary-hover-light: #353b32;
+	--qi-btn-primary-ink-light: #f4efe6;
+	--qi-danger-bg-light: rgba(153, 52, 46, 0.08);
+	--qi-danger-border-light: rgba(153, 52, 46, 0.28);
+	--qi-danger-ink-light: #8c2a24;
+	--qi-status-bg-light: rgba(65, 92, 64, 0.1);
+	--qi-status-border-light: rgba(65, 92, 64, 0.28);
+	--qi-status-ink-light: #2f4b2f;
+
+	/* Raw material palette — Dark (Charcoal-Olive & Twilight Slate) */
+	--qi-canvas-dark: #1b1e1a;
+	--qi-surface-dark: #232722;
+	--qi-surface-raised-dark: #2b3029;
+	--qi-recessed-dark: #151814;
+	--qi-border-dark: rgba(214, 203, 187, 0.13);
+	--qi-border-strong-dark: rgba(214, 203, 187, 0.26);
+	--qi-ink-dark: #ede7dc;
+	--qi-ink-secondary-dark: #b8afa2;
+	--qi-ink-muted-dark: #9c9386;
+	--qi-brass-text-dark: #dba46e;
+	--qi-brass-mark-dark: #c68b55;
+	--qi-sage-text-dark: #b0b396;
+	--qi-sage-mark-dark: #a5a58b;
+	--qi-btn-primary-bg-dark: #c68b55;
+	--qi-btn-primary-hover-dark: #d49b66;
+	--qi-btn-primary-ink-dark: #1b1e1a;
+	--qi-danger-bg-dark: rgba(214, 102, 92, 0.14);
+	--qi-danger-border-dark: rgba(214, 102, 92, 0.34);
+	--qi-danger-ink-dark: #f2b4ae;
+	--qi-status-bg-dark: rgba(145, 173, 134, 0.14);
+	--qi-status-border-dark: rgba(145, 173, 134, 0.32);
+	--qi-status-ink-dark: #cfe0c8;
+
+	/* Active semantic tokens (Light default) */
+	--qi-canvas: var(--qi-canvas-light);
+	--qi-surface: var(--qi-surface-light);
+	--qi-surface-raised: var(--qi-surface-raised-light);
+	--qi-recessed: var(--qi-recessed-light);
+	--qi-border: var(--qi-border-light);
+	--qi-border-strong: var(--qi-border-strong-light);
+	--qi-ink: var(--qi-ink-light);
+	--qi-ink-secondary: var(--qi-ink-secondary-light);
+	--qi-ink-muted: var(--qi-ink-muted-light);
+	--qi-brass-text: var(--qi-brass-text-light);
+	--qi-brass-mark: var(--qi-brass-mark-light);
+	--qi-sage-text: var(--qi-sage-text-light);
+	--qi-sage-mark: var(--qi-sage-mark-light);
+	--qi-btn-primary-bg: var(--qi-btn-primary-bg-light);
+	--qi-btn-primary-hover: var(--qi-btn-primary-hover-light);
+	--qi-btn-primary-ink: var(--qi-btn-primary-ink-light);
+	--qi-danger-bg: var(--qi-danger-bg-light);
+	--qi-danger-border: var(--qi-danger-border-light);
+	--qi-danger-ink: var(--qi-danger-ink-light);
+	--qi-status-bg: var(--qi-status-bg-light);
+	--qi-status-border: var(--qi-status-border-light);
+	--qi-status-ink: var(--qi-status-ink-light);
+
+	/* Tactile light & shadow system (consistent top-left directional light) */
+	--qi-shadow-raised: 0 1px 2px rgba(37, 41, 35, 0.08),
+		0 6px 16px -6px rgba(37, 41, 35, 0.1),
+		inset 0 1px 0 rgba(255, 252, 246, 0.72);
+	--qi-shadow-recessed: inset 0 1.5px 3px rgba(37, 41, 35, 0.1),
+		0 1px 0 rgba(255, 252, 246, 0.55);
+	--qi-shadow-dial: 0 10px 26px -14px rgba(37, 41, 35, 0.24),
+		0 2px 5px rgba(37, 41, 35, 0.08),
+		inset 0 1px 0 rgba(255, 252, 246, 0.85);
+	--qi-shadow-sheet: 0 18px 40px -16px rgba(27, 30, 26, 0.28),
+		0 2px 6px rgba(27, 30, 26, 0.08);
+	--qi-backdrop: rgba(37, 41, 35, 0.48);
+
+	/* Subtle atmospheric light field (period-reactive) */
+	--qi-atmosphere: rgba(198, 139, 85, 0.07);
+
+	accent-color: var(--qi-brass-mark);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--qi-canvas: var(--qi-canvas-dark);
+		--qi-surface: var(--qi-surface-dark);
+		--qi-surface-raised: var(--qi-surface-raised-dark);
+		--qi-recessed: var(--qi-recessed-dark);
+		--qi-border: var(--qi-border-dark);
+		--qi-border-strong: var(--qi-border-strong-dark);
+		--qi-ink: var(--qi-ink-dark);
+		--qi-ink-secondary: var(--qi-ink-secondary-dark);
+		--qi-ink-muted: var(--qi-ink-muted-dark);
+		--qi-brass-text: var(--qi-brass-text-dark);
+		--qi-brass-mark: var(--qi-brass-mark-dark);
+		--qi-sage-text: var(--qi-sage-text-dark);
+		--qi-sage-mark: var(--qi-sage-mark-dark);
+		--qi-btn-primary-bg: var(--qi-btn-primary-bg-dark);
+		--qi-btn-primary-hover: var(--qi-btn-primary-hover-dark);
+		--qi-btn-primary-ink: var(--qi-btn-primary-ink-dark);
+		--qi-danger-bg: var(--qi-danger-bg-dark);
+		--qi-danger-border: var(--qi-danger-border-dark);
+		--qi-danger-ink: var(--qi-danger-ink-dark);
+		--qi-status-bg: var(--qi-status-bg-dark);
+		--qi-status-border: var(--qi-status-border-dark);
+		--qi-status-ink: var(--qi-status-ink-dark);
+
+		--qi-shadow-raised: 0 1px 2px rgba(0, 0, 0, 0.28),
+			0 6px 14px -6px rgba(0, 0, 0, 0.34),
+			inset 0 1px 0 rgba(237, 231, 220, 0.07);
+		--qi-shadow-recessed: inset 0 1.5px 3px rgba(0, 0, 0, 0.38),
+			0 1px 0 rgba(237, 231, 220, 0.05);
+		--qi-shadow-dial: 0 14px 30px -14px rgba(0, 0, 0, 0.55),
+			0 2px 6px rgba(0, 0, 0, 0.28),
+			inset 0 1px 0 rgba(237, 231, 220, 0.09);
+		--qi-shadow-sheet: 0 22px 44px -14px rgba(0, 0, 0, 0.62),
+			0 2px 8px rgba(0, 0, 0, 0.3);
+		--qi-backdrop: rgba(12, 14, 12, 0.72);
+		--qi-atmosphere: rgba(69, 76, 96, 0.18);
+	}
+}
+
+/* Period-aware subtle atmospheric light progression (DESIGN.md §5) */
+body[data-period="fajr"] {
+	--qi-atmosphere: rgba(69, 76, 96, 0.14);
+}
+body[data-period="sunrise"] {
+	--qi-atmosphere: rgba(208, 158, 102, 0.13);
+}
+body[data-period="dhuhr"] {
+	--qi-atmosphere: rgba(244, 239, 230, 0.34);
+}
+body[data-period="asr"] {
+	--qi-atmosphere: rgba(165, 165, 139, 0.16);
+}
+body[data-period="maghrib"] {
+	--qi-atmosphere: rgba(198, 139, 85, 0.16);
+}
+body[data-period="isha"] {
+	--qi-atmosphere: rgba(69, 76, 96, 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+	body[data-period="dhuhr"] {
+		--qi-atmosphere: rgba(165, 165, 139, 0.1);
+	}
+	body[data-period="sunrise"] {
+		--qi-atmosphere: rgba(198, 139, 85, 0.12);
+	}
+}
+
+@layer base {
+	html {
+		background-color: var(--qi-canvas);
+		color: var(--qi-ink);
+	}
+
+	body {
+		background-color: var(--qi-canvas);
+		background-image: radial-gradient(
+			90% 420px at 50% 0%,
+			var(--qi-atmosphere),
+			transparent 78%
+		);
+		background-repeat: no-repeat;
+		color: var(--qi-ink);
+		font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	::selection {
+		background-color: rgba(198, 139, 85, 0.28);
+		color: var(--qi-ink);
+	}
+
+	:where(a, button, input, select, summary):focus-visible {
+		outline: 2px solid var(--qi-brass-mark);
+		outline-offset: 2px;
+	}
+}
+
+@layer components {
+	/* Tactile raised pill (location switcher) */
+	.qi-pill {
+		background-color: var(--qi-surface);
+		border: 1px solid var(--qi-border);
+		color: var(--qi-ink);
+		box-shadow: var(--qi-shadow-raised);
+		transition: background-color 160ms ease, border-color 160ms ease,
+			transform 120ms ease;
+	}
+	.qi-pill:hover {
+		background-color: var(--qi-surface-raised);
+		border-color: var(--qi-border-strong);
+	}
+	.qi-pill:active {
+		transform: translateY(0.5px);
+	}
+
+	/* Tactile icon button */
+	.qi-icon-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		border-radius: 9999px;
+		color: var(--qi-ink-secondary);
+		transition: background-color 160ms ease, color 160ms ease;
+	}
+	.qi-icon-btn:hover {
+		background-color: var(--qi-recessed);
+		color: var(--qi-ink);
+	}
+
+	/* Signature Prayer-Time Instrument dial bezel */
+	.qi-dial-bezel {
+		background-color: var(--qi-recessed);
+		border: 1px solid var(--qi-border);
+		box-shadow: var(--qi-shadow-recessed);
+	}
+	.qi-dial-face {
+		background-color: var(--qi-surface);
+		border: 1px solid var(--qi-border);
+		box-shadow: var(--qi-shadow-dial);
+	}
+
+	/* Flat horological prayer ledger rows */
+	.qi-ledger-row {
+		border-bottom: 1px solid var(--qi-border);
+		color: var(--qi-ink);
+		transition: background-color 180ms ease;
+	}
+	.qi-ledger-row:last-child {
+		border-bottom-color: transparent;
+	}
+	.qi-ledger-row--next {
+		background-color: var(--qi-surface);
+		border-bottom-color: transparent;
+		border-radius: 14px;
+		box-shadow: var(--qi-shadow-raised);
+	}
+	.qi-ledger-row--current {
+		background-color: color-mix(in srgb, var(--qi-surface) 45%, transparent);
+		border-radius: 12px;
+	}
+
+	/* Recessed form inputs */
+	.qi-field {
+		width: 100%;
+		border-radius: 12px;
+		background-color: var(--qi-recessed);
+		border: 1px solid var(--qi-border);
+		color: var(--qi-ink);
+		box-shadow: var(--qi-shadow-recessed);
+		transition: border-color 150ms ease, background-color 150ms ease;
+	}
+	.qi-field::placeholder {
+		color: var(--qi-ink-muted);
+	}
+	.qi-field:focus {
+		border-color: var(--qi-brass-mark);
+		background-color: var(--qi-surface-raised);
+	}
+
+	/* Primary & secondary tactile buttons */
+	.qi-btn-primary {
+		min-height: 44px;
+		border-radius: 12px;
+		background-color: var(--qi-btn-primary-bg);
+		color: var(--qi-btn-primary-ink);
+		font-weight: 500;
+		transition: background-color 150ms ease, transform 120ms ease;
+	}
+	.qi-btn-primary:hover {
+		background-color: var(--qi-btn-primary-hover);
+	}
+	.qi-btn-primary:active {
+		transform: translateY(0.5px);
+	}
+	.qi-btn-primary:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+
+	.qi-btn-secondary {
+		min-height: 44px;
+		border-radius: 12px;
+		background-color: var(--qi-surface);
+		border: 1px solid var(--qi-border-strong);
+		color: var(--qi-ink);
+		font-weight: 500;
+		box-shadow: var(--qi-shadow-raised);
+		transition: background-color 150ms ease, transform 120ms ease;
+	}
+	.qi-btn-secondary:hover {
+		background-color: var(--qi-surface-raised);
+	}
+	.qi-btn-secondary:active {
+		transform: translateY(0.5px);
+	}
+
+	.qi-btn-danger {
+		min-height: 38px;
+		border-radius: 10px;
+		background-color: var(--qi-danger-bg);
+		border: 1px solid var(--qi-danger-border);
+		color: var(--qi-danger-ink);
+		font-weight: 500;
+		transition: opacity 150ms ease;
+	}
+	.qi-btn-danger:hover {
+		opacity: 0.85;
+	}
+
+	/* Floating sheet (Settings dialog) */
+	.qi-sheet {
+		background-color: var(--qi-surface);
+		color: var(--qi-ink);
+		border-radius: 20px;
+		box-shadow: var(--qi-shadow-sheet);
+	}
+
+	/* Status & alert banners */
+	.qi-banner-status {
+		background-color: var(--qi-status-bg);
+		border: 1px solid var(--qi-status-border);
+		color: var(--qi-status-ink);
+	}
+	.qi-banner-error {
+		background-color: var(--qi-danger-bg);
+		border: 1px solid var(--qi-danger-border);
+		color: var(--qi-danger-ink);
+	}
+}
+
+/* Native modal dialog scroll containment & backdrop */
+dialog:modal {
+	overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+	background-color: var(--qi-backdrop);
+	backdrop-filter: blur(4px);
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+select option {
+	background-color: var(--qi-surface);
+	color: var(--qi-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.qi-pill,
+	.qi-btn-primary,
+	.qi-btn-secondary,
+	.qi-ledger-row,
+	.qi-dial-needle {
+		transition: none !important;
+	}
+}
