@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+	<defs>
+		<!-- Matte Charcoal-Olive stone ground with subtle top-left directional light -->
+		<linearGradient id="qiBg" x1="15%" y1="10%" x2="85%" y2="90%">
+			<stop offset="0%" stop-color="#2A2F28" />
+			<stop offset="55%" stop-color="#21251F" />
+			<stop offset="100%" stop-color="#181B17" />
+		</linearGradient>
+
+		<!-- Satin dial face -->
+		<radialGradient id="qiDialFace" cx="38%" cy="32%" r="72%">
+			<stop offset="0%" stop-color="#2F342D" />
+			<stop offset="65%" stop-color="#232722" />
+			<stop offset="100%" stop-color="#1A1D19" />
+		</radialGradient>
+
+		<!-- Brushed Aged Brass gradient -->
+		<linearGradient id="qiBrass" x1="20%" y1="15%" x2="80%" y2="85%">
+			<stop offset="0%" stop-color="#E2B27F" />
+			<stop offset="50%" stop-color="#C68B55" />
+			<stop offset="100%" stop-color="#9E6A3B" />
+		</linearGradient>
+
+		<!-- Soft recessed bezel shadow -->
+		<filter id="qiDialShadow" x="-15%" y="-15%" width="130%" height="130%">
+			<feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0D0F0C" flood-opacity="0.55" />
+		</filter>
+	</defs>
+
+	<!-- Full-bleed background (maskable-safe) -->
+	<rect width="1024" height="1024" fill="url(#qiBg)" />
+
+	<!-- Subtle outer limestone hairline ring inside safe zone -->
+	<circle
+		cx="512"
+		cy="512"
+		r="356"
+		fill="#161915"
+		stroke="#E9E0D2"
+		stroke-opacity="0.1"
+		stroke-width="3"
+	/>
+
+	<!-- Raised satin instrument dial face -->
+	<circle
+		cx="512"
+		cy="512"
+		r="324"
+		fill="url(#qiDialFace)"
+		stroke="#E9E0D2"
+		stroke-opacity="0.14"
+		stroke-width="2.5"
+		filter="url(#qiDialShadow)"
+	/>
+
+	<!-- Subtle daylight arc in Weathered Sage (upper half: sunrise to sunset) -->
+	<path
+		d="M 244 512 A 268 268 0 0 1 780 512"
+		fill="none"
+		stroke="#A5A58B"
+		stroke-opacity="0.45"
+		stroke-width="10"
+		stroke-linecap="round"
+	/>
+
+	<!-- 12 Calibrated horological ticks -->
+	<g stroke-linecap="round">
+		<!-- Cardinal ticks (12, 3, 6, 9) in warm Limestone -->
+		<line x1="512" y1="224" x2="512" y2="262" stroke="#E9E0D2" stroke-opacity="0.88" stroke-width="10" />
+		<line x1="800" y1="512" x2="762" y2="512" stroke="#E9E0D2" stroke-opacity="0.88" stroke-width="10" />
+		<line x1="512" y1="800" x2="512" y2="762" stroke="#E9E0D2" stroke-opacity="0.88" stroke-width="10" />
+		<line x1="224" y1="512" x2="262" y2="512" stroke="#E9E0D2" stroke-opacity="0.88" stroke-width="10" />
+
+		<!-- Minor ticks in muted Sandstone -->
+		<line x1="656" y1="262.6" x2="642" y2="286.8" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+		<line x1="761.4" y1="368" x2="737.2" y2="382" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+		<line x1="761.4" y1="656" x2="737.2" y2="642" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+		<line x1="656" y1="761.4" x2="642" y2="737.2" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+		<line x1="368" y1="761.4" x2="382" y2="737.2" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+		<line x1="262.6" y1="656" x2="286.8" y2="642" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+		<line x1="262.6" y1="368" x2="286.8" y2="382" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+		<line x1="368" y1="262.6" x2="382" y2="286.8" stroke="#C9BBA8" stroke-opacity="0.45" stroke-width="7" />
+	</g>
+
+	<!-- Active prayer jewel marker calibrated cleanly on the daylight arc -->
+	<circle cx="701.5" cy="322.5" r="22" fill="none" stroke="#C68B55" stroke-opacity="0.45" stroke-width="5" />
+	<circle cx="701.5" cy="322.5" r="11" fill="url(#qiBrass)" />
+
+	<!-- Precision instrument hands (vertical zenith + angled prayer pointer) -->
+	<line
+		x1="512"
+		y1="512"
+		x2="512"
+		y2="328"
+		stroke="#EDE7DC"
+		stroke-width="20"
+		stroke-linecap="round"
+	/>
+	<line
+		x1="512"
+		y1="512"
+		x2="634"
+		y2="584"
+		stroke="url(#qiBrass)"
+		stroke-width="20"
+		stroke-linecap="round"
+	/>
+
+	<!-- Central brass pivot jewel -->
+	<circle cx="512" cy="512" r="28" fill="url(#qiBrass)" />
+	<circle cx="512" cy="512" r="10" fill="#1B1E1A" />
+</svg>
